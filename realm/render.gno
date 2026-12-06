@@ -66,7 +66,7 @@ func renderHome() string {
 	b.WriteString("1. **Seal.** The seal maker turns your prediction and a secret into a fingerprint in your browser. Only the fingerprint, a public topic and an opening date go on the chain.\n")
 	b.WriteString("2. **Open.** After the opening date, send the text and the secret. The realm checks they match the fingerprint exactly.\n")
 	b.WriteString("3. **Judge.** Anyone else marks it right or wrong. With " + strconv.Itoa(MinVotes) + " or more votes, the majority decides.\n\n")
-	b.WriteString("Predictions not opened within 7 days of their date show as **🙈 Kept closed**, and count against you on the board. No hiding the misses.\n\n")
+	b.WriteString("Predictions not opened within 7 days of their date show as **Kept closed**, and count against you on the board. No hiding the misses.\n\n")
 
 	sealed, opened, called := 0, 0, 0
 	predictions.Iterate("", "", func(_ string, v any) bool {
@@ -145,7 +145,7 @@ func renderPrediction(id int) string {
 	if p.Opened {
 		b.WriteString("## The prediction\n\n")
 		b.WriteString("> " + sanitize.InlineText(p.Text) + "\n\n")
-		b.WriteString("Opened " + FormatTime(p.OpenedAt) + ". ✅ The text matches the fingerprint sealed on " + FormatTime(p.SealedAt) + ", so it was not changed.\n\n")
+		b.WriteString("Opened " + FormatTime(p.OpenedAt) + ". The text matches the fingerprint sealed on " + FormatTime(p.SealedAt) + ", so it was not changed.\n\n")
 		b.WriteString("## Verdict\n\n")
 		b.WriteString("**" + strconv.Itoa(p.Right) + "** right | **" + strconv.Itoa(p.Wrong) + "** wrong")
 		if p.Right+p.Wrong < MinVotes {
@@ -154,7 +154,7 @@ func renderPrediction(id int) string {
 		b.WriteString("\n\n")
 		right := txlink.NewLink("Judge").AddArgs("id", strconv.Itoa(p.ID), "verdict", verdictRight).URL()
 		wrong := txlink.NewLink("Judge").AddArgs("id", strconv.Itoa(p.ID), "verdict", verdictWrong).URL()
-		b.WriteString("Did they call it? [🎯 Mark as right](" + right + ") | [❌ Mark as wrong](" + wrong + ")\n\n")
+		b.WriteString("Did they call it? [Mark as right](" + right + ") | [Mark as wrong](" + wrong + ")\n\n")
 		b.WriteString("You can vote once, and not on your own prediction.\n\n")
 	} else {
 		b.WriteString("## Sealed fingerprint\n\n")
@@ -163,9 +163,9 @@ func renderPrediction(id int) string {
 		switch s {
 		case StatusReady:
 			open := txlink.NewLink("Open").URL()
-			b.WriteString("📬 It is time. The author can [open it here](" + open + ") with the text and secret, or from the [seal maker](" + sealMakerURL + "), which remembers them.\n\n")
+			b.WriteString("It is time. The author can [open it here](" + open + ") with the text and secret, or from the [seal maker](" + sealMakerURL + "), which remembers them.\n\n")
 		case StatusKeptClosed:
-			b.WriteString("🙈 The author did not open this within 7 days of its date. It counts as kept closed on the board.\n\n")
+			b.WriteString("The author did not open this within 7 days of its date. It counts as kept closed on the board.\n\n")
 		}
 	}
 	return b.String()
@@ -268,7 +268,7 @@ func renderBoard(limit int) string {
 		b.WriteString("No verdicts yet. The board fills up as predictions open and get judged.\n\n")
 		return b.String()
 	}
-	b.WriteString("| Rank | Who | 🎯 Called it | ❌ Missed | 🙈 Kept closed |\n|---|---|---|---|---|\n")
+	b.WriteString("| Rank | Who | Called it | Missed | Kept closed |\n|---|---|---|---|---|\n")
 	for i, r := range rows {
 		if limit > 0 && i >= limit {
 			break

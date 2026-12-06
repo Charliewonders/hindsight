@@ -142,7 +142,7 @@ function renderKeys() {
     title.textContent = k.topic;
     const meta = document.createElement("p");
     meta.className = "k-meta";
-    meta.textContent = (ready ? "📬 Ready to open since " : "🔒 Sealed until ") + fmt(new Date(k.opensAt * 1000));
+    meta.textContent = (ready ? "Ready to open since " : "Sealed until ") + fmt(new Date(k.opensAt * 1000));
     const actions = document.createElement("div");
     actions.className = "k-actions";
     if (ready) {
@@ -243,14 +243,14 @@ function init() {
     if (!file) return;
     const k = parseKeyFile(await file.text());
     if (!k || k.fingerprint !== await fingerprint(k.text, k.secret)) {
-      $("loadStatus").textContent = "⚠ That file is not a valid Hindsight key.";
+      $("loadStatus").textContent = "That file is not a valid Hindsight key.";
       return;
     }
     const keys = loadKeys().filter((x) => x.fingerprint !== k.fingerprint);
     keys.push(k);
     saveKeys(keys);
     renderKeys();
-    $("loadStatus").textContent = "✅ Key loaded: " + k.topic;
+    $("loadStatus").textContent = "Key loaded: " + k.topic;
   });
   $("boardLink").href = realmURL(":board");
   renderKeys();

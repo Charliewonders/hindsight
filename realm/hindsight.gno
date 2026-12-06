@@ -55,17 +55,17 @@ const (
 func (s Status) Label() string {
 	switch s {
 	case StatusSealed:
-		return "🔒 Sealed"
+		return "Sealed"
 	case StatusReady:
-		return "📬 Ready to open"
+		return "Ready to open"
 	case StatusKeptClosed:
-		return "🙈 Kept closed"
+		return "Kept closed"
 	case StatusAwaiting:
-		return "⏳ Awaiting verdict"
+		return "Awaiting verdict"
 	case StatusCalledIt:
-		return "🎯 Called it"
+		return "Called it"
 	case StatusMissed:
-		return "❌ Missed"
+		return "Missed"
 	}
 	return "Unknown"
 }

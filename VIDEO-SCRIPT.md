@@ -10,8 +10,8 @@ Record the screen with the Windows Snipping Tool (Win + Shift + R) or OBS. Speak
 | 0:45 | Click Download my key, then Seal it on Gno.land; gnoweb Actions page with the fields filled in; approve in Adena | "I save my key, then seal it. gnoweb fills in the call, and I approve it in Adena." |
 | 1:00 | Realm home: "Opening soon" shows the new topic | "It's on chain now. Nobody can read it, and I can't change it." |
 | 1:15 | The older prediction: Open it on Gno.land; approve | "When the day comes, I open it. The realm recomputes the fingerprint, and a single changed letter would be refused." |
-| 1:30 | Prediction page with ✅ text matches, three votes, 🎯 Called it | "Then others judge it. Three votes, majority wins. This one is Called it." |
-| 1:45 | Board page, point at the 🙈 Kept closed column | "And you can't hide your misses. Leave a prediction closed and the board shows it as kept closed." |
+| 1:30 | Prediction page with "the text matches", three votes, Called it | "Then others judge it. Three votes, majority wins. This one is Called it." |
+| 1:45 | Board page, point at the Kept closed column | "And you can't hide your misses. Leave a prediction closed and the board shows it as kept closed." |
 | 1:55 | Repo README | "One realm, rendered pages, 8 tests, open source. Seal yours for 2027." |
 
 Upload to YouTube as **Unlisted** or **Public**, no music, title "Hindsight: sealed predictions on Gno.land".

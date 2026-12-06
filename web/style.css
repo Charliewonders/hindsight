@@ -139,7 +139,6 @@ textarea { resize: vertical; min-height: 104px; }
 input:focus-visible, textarea:focus-visible { border-color: var(--ink); outline-offset: 1px; }
 [aria-invalid="true"] { border-color: var(--danger); }
 .error { color: var(--danger); font-size: var(--t1); font-weight: 700; margin: 6px 0 0; }
-.error::before { content: "⚠ "; }
 
 .primary, .secondary {
   display: inline-flex; align-items: center; justify-content: center;

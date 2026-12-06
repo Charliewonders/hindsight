@@ -15,7 +15,7 @@ Hindsight is a Gno.land realm for sealed predictions. You write what you think w
 | People claim "I knew it" after the fact | The fingerprint is on chain, with a block timestamp, before the event. |
 | A sealed text could be guessed if it is short ("yes") | The fingerprint mixes in a random 24-character secret made in your browser. |
 | Authors could quietly edit their prediction | Opening only succeeds if the text and secret give exactly the sealed fingerprint. |
-| Authors could open only the ones that came true | A prediction left closed more than 7 days after its date shows as **🙈 Kept closed** and counts against its author on the board. |
+| Authors could open only the ones that came true | A prediction left closed more than 7 days after its date shows as **Kept closed** and counts against its author on the board. |
 | One person could rig the verdict | Authors can't judge their own predictions, each address votes once, and a verdict needs at least 3 votes. |
 | Someone else could open your prediction | Only the wallet that sealed it can open it, even with the key file. |
 
@@ -46,7 +46,7 @@ User text is escaped with `gno.land/p/nt/markdown/sanitize/v0`, so a topic or pr
 
 ## Statuses
 
-Every status pairs an icon with words: 🔒 Sealed, 📬 Ready to open, 🙈 Kept closed, ⏳ Awaiting verdict, 🎯 Called it, ❌ Missed. A tie, or fewer than 3 votes, stays ⏳ Awaiting verdict.
+The statuses are Sealed, Ready to open, Kept closed, Awaiting verdict, Called it and Missed. A tie, or fewer than 3 votes, stays Awaiting verdict.
 
 ## Project layout
 

@@ -34,9 +34,9 @@ Submitting is yours to do: on [the hackathon page](https://dorahacks.io/hackatho
 >
 > You write a prediction, for example "Bitcoin closes 2027 above 150k". Your browser mixes it with a random secret and turns it into a SHA-256 fingerprint. Only that fingerprint, a public topic and an opening date go on Gno.land. Nobody can read the prediction, and you can't change it.
 >
-> On the day, you open it: the realm recomputes the fingerprint from your text and secret and only accepts an exact match. Then anyone else marks it right or wrong. With 3 or more votes, the majority decides: 🎯 Called it or ❌ Missed. The Called-it board ranks forecasters.
+> On the day, you open it: the realm recomputes the fingerprint from your text and secret and only accepts an exact match. Then anyone else marks it right or wrong. With 3 or more votes, the majority decides: Called it or Missed. The Called-it board ranks forecasters.
 >
-> No hiding misses: a prediction left closed more than 7 days after its date shows as 🙈 Kept closed and counts against its author.
+> No hiding misses: a prediction left closed more than 7 days after its date shows as Kept closed and counts against its author.
 >
 > Built as one Gno realm whose `Render` pages are the app (home, prediction pages, people pages and the board), plus a static seal maker page that makes the fingerprint locally and hands the transaction to gnoweb's Actions page and the Adena wallet. Writes use `cur realm` with `cur.Previous()`, all user text is escaped with `p/nt/markdown/sanitize`, and 8 Gno tests cover the flow, ties, kept-closed records, validation, limits, escaping and every page.
 

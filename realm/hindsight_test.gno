@@ -190,7 +190,7 @@ func TestRenderPages(cur realm, t *testing.T) {
 	person := Render("u/" + alice.String())
 	uassert.True(t, strings.Contains(person, "Topic one"))
 	uassert.True(t, strings.Contains(person, "1** still sealed"))
-	uassert.True(t, strings.Contains(Render("p/1"), "🔒 Sealed"))
+	uassert.True(t, strings.Contains(Render("p/1"), "Sealed"))
 	uassert.True(t, strings.Contains(Render("p/1"), "(in 3 days)"), Render("p/1"))
 	uassert.True(t, strings.Contains(Render(""), "opens in 3 days"), "home shows the countdown")
 }
