@@ -16,7 +16,7 @@
   --t3: 1.5rem;
   --t4: clamp(2.25rem, 6vw, 3.75rem);
   --display: "Young Serif", Georgia, "Times New Roman", serif;
-  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -121,6 +121,7 @@ summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; al
 .how ul { padding-left: 1.2em; }
 .how li { margin: 0 0 10px; }
 .foot { color: var(--soft); font-size: var(--t1); padding-bottom: 40px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
 @media (max-width: 420px) {
   .card { padding: 18px; }
