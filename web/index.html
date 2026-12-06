@@ -9,26 +9,30 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,700&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23A3261E'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23FBF7F0' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath d='M0 0h5v1H1v1h4v1H1v1h4v1H0z'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the form</a>
 <header class="top">
-  <a class="mark" href="./" aria-label="Hindsight home"><span class="seal" aria-hidden="true"></span>Hindsight</a>
+  <a class="mark" href="./" aria-label="Hindsight home"><svg class="tumble" viewBox="0 0 5 5" aria-hidden="true"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>Hindsight</a>
   <nav aria-label="Links">
     <a id="boardLink" href="#">Called-it board</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <h1>Call it now. <span class="nowrap">Prove it later.</span></h1>
-    <p class="lead">Write what you think 2027 holds. Only a fingerprint goes on the Gno.land chain, so nobody can read it and you can't change it. When the day comes, open it and let everyone judge.</p>
+  <section class="chart" aria-labelledby="chartTitle">
+    <h1 id="chartTitle" class="chart-head">
+      <span class="line l4"><span class="ln" aria-hidden="true">1</span><span class="tx">Call it now.</span><span class="ratio" aria-hidden="true">20/200</span></span>
+      <span class="line l3"><span class="ln" aria-hidden="true">2</span><span class="tx">Prove it later.</span><span class="ratio" aria-hidden="true">20/70</span></span>
+    </h1>
+    <p class="line l2"><span class="ln" aria-hidden="true">3</span><span class="tx">Seal a prediction for 2027 on Gno.land</span><span class="ratio" aria-hidden="true">20/40</span></p>
+    <p class="line l1"><span class="ln" aria-hidden="true">4</span><span class="tx">Nobody can read it. You can't change it. Everyone judges it.</span><span class="ratio" aria-hidden="true">20/20</span></p>
   </section>
 
-  <section class="card" aria-labelledby="sealTitle">
+  <section class="card seal-card" aria-labelledby="sealTitle">
     <h2 id="sealTitle">Seal a prediction</h2>
     <form id="sealForm" novalidate>
       <div class="field">
@@ -96,13 +100,23 @@
     <p class="status" id="loadStatus" role="status"></p>
   </section>
 
+  <section class="ends" aria-labelledby="endsTitle">
+    <h2 id="endsTitle">How a prediction ends</h2>
+    <p class="help">After you open it, anyone else can mark it right or wrong. With 3 or more votes, most votes win.</p>
+    <div class="duo">
+      <p class="duo-green"><span class="duo-big"><span aria-hidden="true">🎯</span> Called it</span>Most people say you were right. It goes on the board.</p>
+      <p class="duo-red"><span class="duo-big"><span aria-hidden="true">❌</span> Missed</span>Most people say you were wrong. It stays on your record.</p>
+    </div>
+    <p class="help kept"><span aria-hidden="true">🙈</span> <b>Kept closed:</b> not opened within 7 days of its date. It counts against you, so nobody can hide a miss.</p>
+  </section>
+
   <section class="how" aria-labelledby="howTitle">
     <h2 id="howTitle">Why you can trust it</h2>
-    <ul>
-      <li><b>Nobody can peek.</b> A fingerprint can't be turned back into words, and the random secret stops anyone from guessing short calls.</li>
-      <li><b>You can't edit it.</b> Change one letter and the fingerprint no longer matches, so the chain refuses it.</li>
-      <li><b>You can't hide misses.</b> If you don't open it within 7 days of its date, the board shows it as kept closed.</li>
-    </ul>
+    <dl class="trust">
+      <dt>Nobody can peek</dt><dd>A fingerprint can't be turned back into words, and the random secret stops anyone from guessing short calls.</dd>
+      <dt>You can't edit it</dt><dd>Change one letter and the fingerprint no longer matches, so the chain refuses it.</dd>
+      <dt>Your words stay here</dt><dd>Nothing you type leaves this page until you seal or open, and then only what the chain needs.</dd>
+    </dl>
   </section>
 </main>
 
