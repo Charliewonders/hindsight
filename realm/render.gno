@@ -112,7 +112,7 @@ func renderHome() string {
 // cardLine is a one-line summary that links to the prediction page.
 func cardLine(p *Prediction, now time.Time) string {
 	s := p.StatusAt(now)
-	line := "- " + s.Label() + ": [" + sanitize.InlineText(p.Topic) + "](" + link("p/"+strconv.Itoa(p.ID)) + ")"
+	line := "- " + s.Icon() + " " + s.Label() + ": [" + sanitize.InlineText(p.Topic) + "](" + link("p/"+strconv.Itoa(p.ID)) + ")"
 	switch s {
 	case StatusSealed:
 		line += ", opens " + relative(now, p.OpensAt)
@@ -134,7 +134,7 @@ func renderPrediction(id int) string {
 	var b strings.Builder
 	b.WriteString("[Hindsight](" + base() + ") / Prediction " + strconv.Itoa(p.ID) + "\n\n")
 	b.WriteString("# " + sanitize.InlineText(p.Topic) + "\n\n")
-	b.WriteString("**" + s.Label() + "**\n\n")
+	b.WriteString(s.Icon() + " **" + s.Label() + "**\n\n")
 	b.WriteString("By " + who(p.Author) + "\n\n")
 	b.WriteString("Sealed " + FormatTime(p.SealedAt) + ". Opens " + FormatTime(p.OpensAt))
 	if s == StatusSealed {

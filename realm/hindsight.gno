@@ -70,6 +70,35 @@ func (s Status) Label() string {
 	return "Unknown"
 }
 
+// Icon is the status drawn as a small SVG (the only image type gnoweb
+// allows), to sit beside the words. It matches the seal maker's icons.
+func (s Status) Icon() string {
+	const lock = "<rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/>"
+	switch s {
+	case StatusSealed:
+		return svgIcon("#3A4842", lock)
+	case StatusReady:
+		return svgIcon("#8A6410", "<rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V8a4 4 0 0 1 7.5-2'/>")
+	case StatusKeptClosed:
+		return svgIcon("#3A4842", "<path d='M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2'/><path d='M4 20 20 4'/>")
+	case StatusAwaiting:
+		return svgIcon("#3A4842", "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>")
+	case StatusCalledIt:
+		return svgIcon("#1E6B45", "<circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.2'/>")
+	case StatusMissed:
+		return svgIcon("#A1281E", "<path d='M6 6l12 12M18 6L6 18'/>")
+	}
+	return ""
+}
+
+var svgEscape = strings.NewReplacer("<", "%3C", ">", "%3E", "#", "%23", " ", "%20", "'", "%27", "(", "%28", ")", "%29", "\"", "%22")
+
+func svgIcon(color, body string) string {
+	svg := "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='" + color +
+		"' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>" + body + "</svg>"
+	return "![](data:image/svg+xml," + svgEscape.Replace(svg) + ")"
+}
+
 type Prediction struct {
 	ID          int
 	Author      address

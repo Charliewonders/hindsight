@@ -127,6 +127,29 @@ function updateUTCHint() {
   $("utcHint").textContent = when ? "That is " + fmtUTC(when) + "." : "";
 }
 
+const SVGNS = "http://www.w3.org/2000/svg";
+function icon(name) {
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("class", "ic");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(SVGNS, "use");
+  use.setAttribute("href", "#" + name);
+  svg.append(use);
+  return svg;
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+// Board date, for example "31 Dec 27".
+function boardDate(d) {
+  const parts = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "2-digit" }).formatToParts(d);
+  const get = (t) => (parts.find((p) => p.type === t) || {}).value || "";
+  return get("day") + " " + get("month") + " " + get("year");
+}
+
 function renderKeys() {
   const keys = loadKeys();
   const list = $("keys");
@@ -135,34 +158,28 @@ function renderKeys() {
   const now = Date.now();
   keys.sort((a, b) => a.opensAt - b.opensAt);
   for (const k of keys) {
-    const li = document.createElement("li");
+    const li = el("li", "brow");
+    const when = new Date(k.opensAt * 1000);
     const ready = now >= k.opensAt * 1000;
-    const title = document.createElement("p");
-    title.className = "k-topic";
-    title.textContent = k.topic;
-    const meta = document.createElement("p");
-    meta.className = "k-meta";
-    meta.textContent = (ready ? "Ready to open since " : "Sealed until ") + fmt(new Date(k.opensAt * 1000));
-    const actions = document.createElement("div");
-    actions.className = "k-actions";
+    const date = el("span", "bcell bdate", boardDate(when));
+    date.title = fmt(when);
+    const topic = el("span", "bcell btopic", k.topic);
+    const stat = el("span", "bstat" + (ready ? " ready" : ""));
+    stat.append(icon(ready ? "i-unlock" : "i-lock"), document.createTextNode(ready ? "Ready to open" : "Sealed"));
+    const actions = el("div", "bacts");
     if (ready) {
-      const open = document.createElement("a");
-      open.className = "primary";
+      const open = el("a", "btn", "Open it on Gno.land");
       open.href = helpLink("Open", { text: k.text, secret: k.secret });
       open.target = "_blank";
       open.rel = "noopener";
-      open.textContent = "Open it on Gno.land";
       actions.append(open);
     }
-    const dl = document.createElement("button");
+    const dl = el("button", "btn secondary", "Download key");
     dl.type = "button";
-    dl.className = "secondary";
-    dl.textContent = "Download key";
+    dl.setAttribute("aria-label", "Download the key for " + k.topic);
     dl.addEventListener("click", () => download(k));
-    const rm = document.createElement("button");
+    const rm = el("button", "btn tertiary", "Remove");
     rm.type = "button";
-    rm.className = "secondary";
-    rm.textContent = "Remove from this device";
     rm.setAttribute("aria-label", "Remove the key for " + k.topic + " from this device");
     rm.addEventListener("click", () => {
       if (!confirm("Remove this key from this browser? You can only open the prediction with a saved key file after this.")) return;
@@ -170,9 +187,39 @@ function renderKeys() {
       renderKeys();
     });
     actions.append(dl, rm);
-    li.append(title, meta, actions);
+    li.append(date, topic, stat, actions);
     list.append(li);
   }
+}
+
+// The signature moment: 16 flaps show the start of your words, then flip,
+// left to right, into the first 16 characters of the fingerprint.
+const FLAPS = 16;
+let flipTimers = [];
+function flipToFingerprint(text, fp) {
+  const box = $("flaps");
+  flipTimers.forEach(clearTimeout);
+  flipTimers = [];
+  const letters = text.toUpperCase().replace(/[^A-Z0-9]/g, " ").padEnd(FLAPS, " ").slice(0, FLAPS);
+  const target = fp.slice(0, FLAPS);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.replaceChildren();
+  const cells = [];
+  for (let i = 0; i < FLAPS; i++) {
+    const c = el("span", "flap", reduce ? target[i] : letters[i]);
+    cells.push(c);
+    box.append(c);
+  }
+  if (reduce) return;
+  const START = 700, STEP = 70, HALF = 150;
+  cells.forEach((c, i) => {
+    flipTimers.push(setTimeout(() => c.classList.add("out"), START + i * STEP));
+    flipTimers.push(setTimeout(() => {
+      c.textContent = target[i];
+      c.classList.add("in");
+      c.classList.remove("out");
+    }, START + i * STEP + HALF));
+  });
 }
 
 let current = null;
@@ -209,13 +256,15 @@ async function onSeal(ev) {
   renderKeys();
 
   $("fpOut").textContent = fp;
+  $("fpFull").textContent = fp;
   $("topicOut").textContent = topic;
   $("opensOut").textContent = fmt(when) + " (" + fmtUTC(when) + ")";
   $("sealLink").href = helpLink("Seal", { fingerprint: fp, topic, opensAt: String(opensAt) });
   $("keySaved").hidden = true;
   $("result").hidden = false;
-  $("result").focus();
+  $("result").focus({ preventScroll: true });
   $("result").scrollIntoView({ block: "start" });
+  flipToFingerprint(text, fp);
 }
 
 function init() {

@@ -194,3 +194,16 @@ func TestRenderPages(cur realm, t *testing.T) {
 	uassert.True(t, strings.Contains(Render("p/1"), "(in 3 days)"), Render("p/1"))
 	uassert.True(t, strings.Contains(Render(""), "opens in 3 days"), "home shows the countdown")
 }
+
+func TestStatusIcons(t *testing.T) {
+	for s := StatusSealed; s <= StatusMissed; s++ {
+		ic := s.Icon()
+		if !strings.HasPrefix(ic, "![](data:image/svg+xml,%3Csvg") || !strings.HasSuffix(ic, "%3C/svg%3E)") {
+			t.Errorf("%s: icon is not an svg data image: %s", s.Label(), ic)
+		}
+		inner := ic[len("![]("):len(ic)-1]
+		if strings.ContainsAny(inner, " ()<>#'\"") {
+			t.Errorf("%s: icon has unescaped characters", s.Label())
+		}
+	}
+}
