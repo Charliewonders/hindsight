@@ -22,10 +22,10 @@ Hindsight is a Gno.land realm for sealed predictions. You write what you think w
 ## How to use it
 
 1. Open the **seal maker** page. Type a public topic, your private prediction and the opening date.
-2. Click **Make my seal**. Your browser makes a secret and the fingerprint. Nothing is sent anywhere.
+2. Click **Seal it**. Your browser makes a secret and the fingerprint, and the board clatters your words into it. Nothing is sent anywhere.
 3. Click **Download my key** and keep the file. It also stays saved in your browser.
 4. Click **Seal it on Gno.land**. The realm's Actions page opens with everything filled in. Connect the Adena wallet and approve.
-5. On the day, go back to the seal maker and click **Open it on Gno.land**. Or use the realm's Actions page with the text and secret from your key file.
+5. On the day, go back to the seal maker. Your departures board counts down to it; click **Open it on Gno.land**. Or use the realm's Actions page with the text and secret from your key file.
 6. Anyone can visit the prediction's page and click **Mark as right** or **Mark as wrong**.
 
 ## Realm API
@@ -68,7 +68,7 @@ You need the Gno toolchain (`gno`, `gnodev`, `gnokey`) from [github.com/gnolang/
 
 ```sh
 cd realm
-gno test . -v        # 8 tests: flow, ties, kept closed, validation, limits, escaping, pages
+gno test . -v        # 9 tests: flow, ties, kept closed, validation, limits, escaping, pages, status icons
 gnodev .             # local chain and website at http://127.0.0.1:8888/r/charliewonders/hindsight
 ```
 

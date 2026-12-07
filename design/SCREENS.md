@@ -37,3 +37,6 @@ Gno.land renders these from Markdown in its own style, which we can't change. Ou
 | Seal moment | No | Your words clatter into the first 16 characters of the fingerprint |
 
 **The human touch, in one line:** it's a station departure board for your predictions, with a real clock, screws in the wall and a sense of humour about having no take-backs.
+
+
+**Screens gate: APPROVED by the owner on 7 Dec 2026 (version 3, commit f1950f4).**

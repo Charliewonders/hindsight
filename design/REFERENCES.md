@@ -31,4 +31,5 @@ The first pass used Fatebook and Long Bets. The owner judged both "mid, not worl
 - Hover styles now sit behind `@media (hover:hover)`, so they don't stick on phones.
 - Night board had a 1.08:1 edge against the page. It now has a hairline ring.
 - The literal `#14201A` on board buttons is now the token `--board-action-ink`.
-- Not verified: screen-reader walk, 200% zoom, keyboard tab order walk.
+- Checked 7 Dec: keyboard Tab order is logical and every stop shows a visible ring. At a real 320px width nothing scrolls sideways. With text at 200%, nothing is clipped. Every field has a bound label and help text.
+- Still not verified: a walk with a real screen reader (NVDA or VoiceOver).
