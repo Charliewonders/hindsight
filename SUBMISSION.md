@@ -6,10 +6,10 @@ Submitting is yours to do: on [the hackathon page](https://dorahacks.io/hackatho
 
 ## Checklist (all required by the rules)
 
-- [ ] Realm live on the Gno.land testnet, link below works in a private browser window
-- [ ] Public GitHub repo with this README
+- [x] Realm live on the Gno.land testnet (deployed 7 Dec 2026, tx LDFDBB/FeC9VW2AWisFtAm6F1wr1z4hhtoWrfZGRMEw=)
+- [x] Public GitHub repo with this README
 - [ ] Demo video uploaded (YouTube unlisted or public), link below
-- [ ] Name does not start with "Gno" (Hindsight is fine)
+- [x] Name does not start with "Gno" (Hindsight is fine)
 - [ ] At least one real prediction sealed, opened and judged on the testnet, so judges see a full example
 
 ## Fields to paste

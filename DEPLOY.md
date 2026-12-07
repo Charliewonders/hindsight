@@ -26,6 +26,8 @@ If the page says the package is unknown after a minute, look it up at `https://g
 
 ## Or deploy with gnokey (terminal)
 
+Onyx rejects transactions from gnokey older than v1.7.1 ("non-canonical encoding"). Build gnokey from current `master`. `gnokey add --recover` shows the recovery phrase on screen as you type it, so never screenshot that window. `scripts/deploy-onyx.ps1` runs the whole deploy on Windows.
+
 Only if you prefer a terminal. You import your own key, and the password prompt is typed by you.
 
 ```sh
