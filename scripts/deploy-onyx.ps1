@@ -23,7 +23,7 @@ if ($list -notmatch $addr) {
 Write-Host ""
 Write-Host "STEP 2 of 2: deploying $pkgpath to Onyx. Type your gnokey password when asked." -ForegroundColor Yellow
 & $gnokey maketx addpkg `
-  -pkgpath $pkgpath -pkgdir "$PSScriptRoot\realm" `
+  -pkgpath $pkgpath -pkgdir "$PSScriptRoot\..\realm" `
   -gas-fee 1000000ugnot -gas-wanted 80000000 -max-deposit 50000000ugnot `
   -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 `
   $keyname
