@@ -242,6 +242,17 @@ function clatter(tiles, targets, { start = 0, stagger = 45, spins = 6, step = 60
   return timers;
 }
 
+// The station clock in the board's corner shows the time on your device.
+// It moves once a minute, like a real one between jumps, so nothing animates.
+function tickClock() {
+  const d = new Date();
+  const m = d.getMinutes(), h = d.getHours() % 12;
+  $("handM").setAttribute("transform", "rotate(" + m * 6 + " 20 20)");
+  $("handH").setAttribute("transform", "rotate(" + (h * 30 + m / 2) + " 20 20)");
+  $("nowTime").textContent = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(d);
+  setTimeout(tickClock, 60000 - (d.getSeconds() * 1000 + d.getMilliseconds()));
+}
+
 // The hero is a full board: words wrap onto rows, and every row is padded
 // with blank tiles so the grid is complete, like a real Solari board.
 let heroCols = 0;
@@ -384,6 +395,7 @@ function init() {
   });
   $("boardLink").href = realmURL(":board");
   buildHeroBoard();
+  tickClock();
   renderKeys();
   setInterval(renderKeys, 60000); // countdowns change once a minute
 }

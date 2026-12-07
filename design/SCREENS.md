@@ -23,3 +23,17 @@ One primary action per region: hero (Seal a prediction), form (Seal it), result 
 Gno.land renders these from Markdown in its own style, which we can't change. Our part:
 - Every status gets a drawn icon, an SVG `data:` image (the only image type gnoweb allows), beside its words. No emoji.
 - Copy matches the seal maker: the same status names and the same verb ("Seal", "Open", "Mark as right").
+
+## Human-touch gate (hard rule, 7 Dec): "Would a template make this?"
+
+| Element | Template would make it? | What it is now |
+|---|---|---|
+| Hero headline | No | Split-flap tiles that clatter into place, on a full grid padded with blank tiles |
+| Hero lead and black button beside the board | **Yes, failed** | The button moved inside the board with board microcopy: "No refunds. No edits. No take-backs." The longer explanation sits below as plain text |
+| Bare board rectangle | **Yes, failed** | A "Departures" header with a hand-drawn station clock showing your device's time (it moves once a minute, so nothing animates), and four screw heads that fix every board to the wall |
+| "On this device" section title | **Yes, failed** | "Your departures", plus a line saying why to download keys: "so a cleared browser can't strand you" |
+| Empty-state note | **Yes, failed** | "Nothing sealed yet. This sample shows where yours will wait for its day." |
+| Board rows | No | Date and time first (as on station signs), plus a live countdown |
+| Seal moment | No | Your words clatter into the first 16 characters of the fingerprint |
+
+**The human touch, in one line:** it's a station departure board for your predictions, with a real clock, screws in the wall and a sense of humour about having no take-backs.
