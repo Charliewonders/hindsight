@@ -19,3 +19,16 @@ The first pass used Fatebook and Long Bets. The owner judged both "mid, not worl
 ## What none of them has, and we keep
 - **The seal moment:** your words flip into their fingerprint.
 - **Proof on the chain** that the words never changed.
+
+## 4. Open-source split-flap work (studied before rebuilding)
+- **hello-mat.com "A realistic split-flap display"** (open source, by a design engineer): realism comes from tiles that really step through characters on a drum, not one rotate.
+- **spite/SolariDisplay** on GitHub (CSS 3D Solari board by a well-known creative coder).
+- **Applied:** every hero and seal tile now has a hinge line and clatters through characters before landing. The hero is a complete grid padded with blank tiles, like Vestaboard.
+
+## Skill review (better-interface, 7 domains) and what was fixed
+- Label in name: "Download the key for X" did not contain the visible "Download key". Now "Download key for X".
+- The opening time was only in a hover tooltip. It's now shown in every row.
+- Hover styles now sit behind `@media (hover:hover)`, so they don't stick on phones.
+- Night board had a 1.08:1 edge against the page. It now has a hairline ring.
+- The literal `#14201A` on board buttons is now the token `--board-action-ink`.
+- Not verified: screen-reader walk, 200% zoom, keyboard tab order walk.

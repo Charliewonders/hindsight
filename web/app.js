@@ -150,6 +150,22 @@ function boardDate(d) {
   return get("day") + " " + get("month") + " " + get("year");
 }
 
+function boardTime(d) {
+  return new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(d);
+}
+// Matches the realm's OpenGrace: after 7 days unopened it counts as Kept closed.
+const GRACE_MS = 7 * 24 * 3600 * 1000;
+function inTime(ms) {
+  const m = Math.floor(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (d >= 2) return "in " + d + " days";
+  if (h >= 2) return "in " + h + " hours";
+  if (m >= 2) return "in " + m + " minutes";
+  return "in under 2 minutes";
+}
+function graceLeft(ms) {
+  return ms > 0 ? "Open it " + inTime(ms).replace("in ", "within ") : "Past its 7 days, counts as kept closed";
+}
+
 function renderKeys() {
   const keys = loadKeys();
   const list = $("keys");
@@ -161,11 +177,12 @@ function renderKeys() {
     const li = el("li", "brow");
     const when = new Date(k.opensAt * 1000);
     const ready = now >= k.opensAt * 1000;
-    const date = el("span", "bcell bdate", boardDate(when));
-    date.title = fmt(when);
+    const whenCell = el("span", "bwhen");
+    whenCell.append(el("span", "bcell bdate", boardDate(when)), el("span", "btime", boardTime(when)));
     const topic = el("span", "bcell btopic", k.topic);
     const stat = el("span", "bstat" + (ready ? " ready" : ""));
-    stat.append(icon(ready ? "i-unlock" : "i-lock"), document.createTextNode(ready ? "Ready to open" : "Sealed"));
+    stat.append(icon(ready ? "i-unlock" : "i-lock"), document.createTextNode(ready ? "Ready to open" : "Sealed"),
+      el("span", "bleft", ready ? graceLeft(k.opensAt * 1000 + GRACE_MS - now) : "Opens " + inTime(k.opensAt * 1000 - now)));
     const actions = el("div", "bacts");
     if (ready) {
       const open = el("a", "btn", "Open it on Gno.land");
@@ -176,50 +193,114 @@ function renderKeys() {
     }
     const dl = el("button", "btn secondary", "Download key");
     dl.type = "button";
-    dl.setAttribute("aria-label", "Download the key for " + k.topic);
+    dl.setAttribute("aria-label", "Download key for " + k.topic);
     dl.addEventListener("click", () => download(k));
     const rm = el("button", "btn tertiary", "Remove");
     rm.type = "button";
-    rm.setAttribute("aria-label", "Remove the key for " + k.topic + " from this device");
+    rm.setAttribute("aria-label", "Remove " + k.topic + " from this device");
     rm.addEventListener("click", () => {
       if (!confirm("Remove this key from this browser? You can only open the prediction with a saved key file after this.")) return;
       saveKeys(loadKeys().filter((x) => x.fingerprint !== k.fingerprint));
       renderKeys();
     });
     actions.append(dl, rm);
-    li.append(date, topic, stat, actions);
+    li.append(whenCell, topic, stat, actions);
     list.append(li);
   }
 }
 
-// The signature moment: 16 flaps show the start of your words, then flip,
+// Split-flap tiles. Like a real Solari board, a tile clatters through a few
+// characters on its drum before it lands on the one it is heading for.
+const DRUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tile(ch) {
+  const t = el("span", "t");
+  t.append(el("i", null, ch));
+  return t;
+}
+function setTile(t, ch) {
+  t.firstChild.textContent = ch;
+  t.classList.remove("tick");
+  void t.offsetWidth; // restart the drop
+  t.classList.add("tick");
+}
+function clatter(tiles, targets, { start = 0, stagger = 45, spins = 6, step = 60 } = {}) {
+  const timers = [];
+  if (reduceMotion()) {
+    tiles.forEach((t, i) => { t.firstChild.textContent = targets[i]; });
+    return timers;
+  }
+  tiles.forEach((t, i) => {
+    const target = targets[i];
+    if (target === " ") return;
+    const n = spins + (i % 3);
+    for (let k = 1; k <= n; k++) {
+      const ch = k === n ? target : DRUM[(Math.random() * DRUM.length) | 0];
+      timers.push(setTimeout(() => setTile(t, ch), start + i * stagger + k * step));
+    }
+  });
+  return timers;
+}
+
+// The hero is a full board: words wrap onto rows, and every row is padded
+// with blank tiles so the grid is complete, like a real Solari board.
+let heroCols = 0;
+function buildHeroBoard(animate = true) {
+  const h1 = $("heroTitle"), box = $("heroTiles");
+  const words = h1.textContent.toUpperCase().split(/\s+/);
+  // Measure one tile to see how many columns fit.
+  box.replaceChildren();
+  const probe = el("span", "trow probe");
+  probe.append(tile("W"), tile("W"));
+  box.append(probe);
+  const [t1, t2] = probe.children;
+  const pitch = t2.getBoundingClientRect().left - t1.getBoundingClientRect().left;
+  const cols = Math.max(4, Math.floor((box.clientWidth + (pitch - t1.offsetWidth)) / pitch));
+  heroCols = cols;
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    const next = line ? line + " " + w : w;
+    if (next.length <= cols || !line) line = next; else { lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  box.replaceChildren();
+  const tiles = [], targets = [];
+  for (const l of lines) {
+    const row = el("span", "trow");
+    const padded = l.padEnd(cols, " ");
+    for (const ch of padded) {
+      const t = tile(animate && !reduceMotion() ? " " : ch);
+      tiles.push(t); targets.push(ch); row.append(t);
+    }
+    box.append(row);
+  }
+  h1.classList.add("tiled");
+  if (animate) clatter(tiles, targets, { start: 250, stagger: 30 });
+}
+let heroResize;
+addEventListener("resize", () => {
+  clearTimeout(heroResize);
+  heroResize = setTimeout(() => buildHeroBoard(false), 150);
+});
+
+// The signature moment: 16 tiles show the start of your words, then clatter,
 // left to right, into the first 16 characters of the fingerprint.
 const FLAPS = 16;
 let flipTimers = [];
 function flipToFingerprint(text, fp) {
   const box = $("flaps");
   flipTimers.forEach(clearTimeout);
-  flipTimers = [];
   const letters = text.toUpperCase().replace(/[^A-Z0-9]/g, " ").padEnd(FLAPS, " ").slice(0, FLAPS);
-  const target = fp.slice(0, FLAPS);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const target = fp.slice(0, FLAPS).toUpperCase();
   box.replaceChildren();
   const cells = [];
   for (let i = 0; i < FLAPS; i++) {
-    const c = el("span", "flap", reduce ? target[i] : letters[i]);
+    const c = tile(letters[i]);
     cells.push(c);
     box.append(c);
   }
-  if (reduce) return;
-  const START = 700, STEP = 70, HALF = 150;
-  cells.forEach((c, i) => {
-    flipTimers.push(setTimeout(() => c.classList.add("out"), START + i * STEP));
-    flipTimers.push(setTimeout(() => {
-      c.textContent = target[i];
-      c.classList.add("in");
-      c.classList.remove("out");
-    }, START + i * STEP + HALF));
-  });
+  flipTimers = clatter(cells, target.split(""), { start: 600, stagger: 70, spins: 5 });
 }
 
 let current = null;
@@ -302,7 +383,9 @@ function init() {
     $("loadStatus").textContent = "Key loaded: " + k.topic;
   });
   $("boardLink").href = realmURL(":board");
+  buildHeroBoard();
   renderKeys();
+  setInterval(renderKeys, 60000); // countdowns change once a minute
 }
 
 init();

@@ -35,7 +35,10 @@
 
 <main id="main">
   <section class="hero wrap" aria-labelledby="heroTitle">
-    <h1 id="heroTitle"><span>Call it now.</span> <span>Prove it later.</span></h1>
+    <div class="board heroboard">
+      <h1 id="heroTitle">Call it now. Prove it later.</h1>
+      <div class="tiles" id="heroTiles" aria-hidden="true"></div>
+    </div>
     <div class="hero-side">
       <p class="lead">Seal a prediction on Gno.land. Nobody can read it, you can't change it, and on its day everyone judges it.</p>
       <a class="btn" href="#seal">Seal a prediction</a>
@@ -48,7 +51,7 @@
       <div class="brow bhead" aria-hidden="true"><span>Opens</span><span>Topic</span><span>Status</span></div>
       <ul id="keys" class="rows" aria-label="Your sealed predictions"></ul>
       <div id="noKeys" class="empty">
-        <div class="brow sample" aria-hidden="true"><span class="bcell bdate">31 Dec 27</span><span class="bcell btopic">Bitcoin at the end of 2027</span><span class="bstat"><svg class="ic"><use href="#i-lock"/></svg>Sealed</span></div>
+        <div class="brow sample" aria-hidden="true"><span class="bwhen"><span class="bcell bdate">31 Dec 27</span><span class="btime">12:00</span></span><span class="bcell btopic">Bitcoin at the end of 2027</span><span class="bstat"><svg class="ic"><use href="#i-lock"/></svg>Sealed</span></div>
         <p class="bnote">Sample row. Your sealed predictions land here, and each one opens from this board when its day comes.</p>
       </div>
     </div>
