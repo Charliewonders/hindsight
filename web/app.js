@@ -5,7 +5,7 @@
 // Set REALM to the deployed path, for example "/r/g1abc.../hindsight".
 // For local testing: ?gnoweb=http://127.0.0.1:8888&realm=/r/charliewonders/hindsight
 const DEFAULTS = {
-  gnoweb: "https://latest.testnets.gno.land",
+  gnoweb: "https://onyx.testnets.gno.land",
   realm: "/r/charliewonders/hindsight",
 };
 const STORE = "hindsight:keys";
