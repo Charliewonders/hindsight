@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight brand mark exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Public+Sans:wght@400;700&display=swap">
+<style>
+:root{--canvas:#E8EBE7;--section:#DCE1DB;--card:#F3F5F2;--ink:#14201A;--body:#3A4842;--board:#16231D;--amber:#E9B949;--r:8px;
+--t1:.875rem;--t2:1.1667rem;--t3:2.074rem;--t4:clamp(3.68rem,8vw,4.9rem);--display:'Big Shoulders Display',Impact,sans-serif;--text:'Public Sans','Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 var(--t2)/1.55 var(--text)}
+.wrap{max-width:72rem;margin:0 auto;padding:48px 20px 72px}
+h1{font:700 var(--t3)/1.1 var(--display);margin:0 0 8px}
+h2{font:700 var(--t2)/1.3 var(--text);margin:48px 0 12px}
+p{max-width:44rem;color:var(--body);margin:0 0 12px}
+.small{font-size:var(--t1);color:var(--body)}
+ol.ideas{columns:2 18rem;font-size:var(--t1);color:var(--body);padding-left:1.4em;margin:0}
+ol.ideas li{break-inside:avoid;margin:0 0 4px}
+.rej{font-size:var(--t1);color:var(--body)}
+.sketches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.sk{background:var(--card);border-radius:var(--r);padding:16px;text-align:center}
+.sk svg{width:72px;height:72px;display:block;margin:0 auto 8px;fill:var(--ink)}
+.sk span{font-size:var(--t1);color:var(--body)}
+.fin{display:grid;gap:20px}
+@media(min-width:900px){.fin{grid-template-columns:repeat(3,1fr)}}
+.fcard{background:var(--card);border-radius:var(--r);padding:24px}
+.fcard h3{font:700 var(--t2)/1.3 var(--text);margin:0 0 4px}
+.lock{display:flex;align-items:center;gap:12px;margin:16px 0 20px}
+.lock svg{width:44px;height:44px;fill:var(--ink)}
+.word{font:700 var(--t3)/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.t{border-radius:var(--r);display:grid;place-items:center;min-height:84px;padding:8px;text-align:center}
+.t small{display:block;font-size:var(--t1);color:var(--body);margin-top:4px}
+.t svg{fill:currentColor}
+.t.light{background:var(--section);color:var(--ink)}
+.t.dark{background:var(--board);color:var(--amber)}
+.t.dark small{color:#A9B7AF}
+.t.blur svg{filter:blur(2px)}
+.app{width:56px;height:56px;border-radius:14px;background:var(--board);display:grid;place-items:center;color:var(--amber)}
+.app svg{width:34px;height:34px}
+.pick{font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Finalist 1: Flap. A board flap caught mid-flip. -->
+    <symbol id="m-flap" viewBox="0 0 24 24"><path d="M6.2 3.5h11.6a2 2 0 0 1 1.9 1.4l2 6.1H2.3l2-6.1a2 2 0 0 1 1.9-1.4Z"/><rect x="2.5" y="12.5" width="19" height="8.5" rx="2.5"/></symbol>
+    <!-- Finalist 2: Board H. Two flap tiles joined by a crossbar, split by the flap line. -->
+    <symbol id="m-h" viewBox="0 0 24 24"><path d="M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z"/></symbol>
+    <!-- Finalist 3: Slot. A sealed card dropping into its slot. -->
+    <symbol id="m-slot" viewBox="0 0 24 24"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v6.5h-11V4A1.5 1.5 0 0 1 8 2.5Z"/><path d="M5.5 12h13A2.5 2.5 0 0 1 21 14.5v4A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-4A2.5 2.5 0 0 1 5.5 12Zm2 3v1.5h9V15Z" fill-rule="evenodd"/></symbol>
+  </defs>
+</svg>
+<main class="wrap">
+  <h1>Hindsight mark</h1>
+  <p>One idea per mark, found by going wide first. Everything is flat black, one corner radius, and no gradients or shadows.</p>
+
+  <h2>The first ten obvious ideas, rejected</h2>
+  <p class="rej">An eye, a crystal ball, a padlock, a clock face, an hourglass, a rear-view mirror, a wax seal (that's Hushlot), a calendar page, a check mark, a magnifying glass. Every prediction or security product reaches for these.</p>
+
+  <h2>30 raw ideas</h2>
+  <ol class="ideas">
+    <li>A board flap caught mid-flip</li><li>The letter H built from two flap tiles</li><li>A card dropping into a slot</li><li>A forward arrow whose tail loops back</li>
+    <li>Three board rows, the last one shorter</li><li>A lowercase h whose arch is a flap</li><li>Two tiles offset: before and after</li><li>A tile with a corner folded down</li>
+    <li>A dot in brackets: the sealed thing</li><li>A rear arrow inside a tile</li><li>A single diagonal across a tile: a flap opening</li><li>A ticket with a notch</li>
+    <li>A bar that splits into a fingerprint pattern</li><li>A platform number sign</li><li>Two halves of a circle, top flipped</li><li>A tick mark that becomes an arrow</li>
+    <li>A flap showing half an H</li><li>A tile stack, the front one lifting</li><li>An h with a dot over it, the dot being the call</li><li>A date stamp square</li>
+    <li>A track that curves back on itself</li><li>A signal lamp: one lit, one dark</li><li>A countdown bracket</li><li>Negative space H between two tiles</li>
+    <li>A gap in a line: the moment of opening</li><li>A tilted rectangle: "called it" at an angle</li><li>An arrow passing through a slot</li><li>Two flaps meeting at a hinge</li>
+    <li>A tile with a lowercase h cut out</li><li>Four tiles in a row, one turned</li>
+  </ol>
+
+  <h2>12 sketches</h2>
+  <div class="sketches">
+    <div class="sk"><svg viewBox="0 0 24 24"><use href="#m-flap"/></svg><span>1. Flap mid-flip</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><use href="#m-h"/></svg><span>2. Board H</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><use href="#m-slot"/></svg><span>3. Slot</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><path d="M3 10.5h12V6l6 6-6 6v-4.5H8v3H3Z"/></svg><span>4. Looping arrow</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="2"/><rect x="3" y="10" width="18" height="4" rx="2"/><rect x="3" y="16" width="10" height="4" rx="2"/><circle cx="18.5" cy="18" r="2.5"/></svg><span>5. Board rows</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><path d="M5 3h3.5v7a5 5 0 0 1 3-1h3.5a4 4 0 0 1 4 4v8h-3.5v-7.5a1 1 0 0 0-1-1h-3a3 3 0 0 0-3 3V21H5Z"/></svg><span>6. h arch</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="2.5"/><rect x="9" y="9" width="12" height="12" rx="2.5" fill-opacity=".45"/></svg><span>7. Before and after</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><path d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5V14l-7 7H5.5A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3Zm8.5 18v-4.5a2.5 2.5 0 0 1 2.5-2.5H21Z" fill-rule="evenodd"/></svg><span>8. Folded corner</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><path d="M3 4h5v2.5H5.5v11H8V20H3ZM21 4h-5v2.5h2.5v11H16V20h5Z"/><circle cx="12" cy="12" r="3"/></svg><span>9. Sealed dot</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><path d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3Zm6 4.5L7 12l4.5 4.5v-3h5.5v-3h-5.5Z" fill-rule="evenodd"/></svg><span>10. Rear arrow</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><path d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3Zm12 3.5L6.5 17.5l1 1 11-11Z" fill-rule="evenodd"/></svg><span>11. Opening line</span></div>
+    <div class="sk"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="4.5" height="10" rx="2"/><rect x="7.5" y="7" width="4.5" height="10" rx="2"/><rect x="13" y="7" width="4.5" height="10" rx="2"/><rect x="18.5" y="9.5" width="4.5" height="5" rx="2"/></svg><span>12. One tile turned</span></div>
+  </div>
+
+  <h2>Three finalists, refined and tested</h2>
+  <p class="small">Each finalist is shown at 16px, as an app icon, reversed on the board colour, blurred, and in the size you'd sketch from memory. All are one colour, so the grayscale test is the same as the one-colour test.</p>
+  <div class="fin">
+    <article class="fcard">
+      <h3>1. Flap</h3>
+      <p class="small">A board flap caught mid-flip: the moment a sealed prediction turns over and shows its answer. It ties the logo to the signature moment, but at 16px it reads like a generic inbox-tray icon.</p>
+      <div class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-flap"/></svg><span class="word">Hindsight</span></div>
+      <div class="tests">
+        <div class="t light"><div><svg width="16" height="16" viewBox="0 0 24 24"><use href="#m-flap"/></svg><small>16px</small></div></div>
+        <div class="t light"><div><div class="app"><svg viewBox="0 0 24 24"><use href="#m-flap"/></svg></div><small>App icon</small></div></div>
+        <div class="t dark"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-flap"/></svg><small>Reversed</small></div></div>
+        <div class="t light blur"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-flap"/></svg><small>Blur</small></div></div>
+        <div class="t light"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-flap"/></svg><small>One colour</small></div></div>
+        <div class="t light"><div><small>From memory: two shapes, a trapezoid over a bar</small></div></div>
+      </div>
+    </article>
+    <article class="fcard">
+      <h3>2. Board H <span class="pick">(recommended)</span></h3>
+      <p class="small">The H of Hindsight, set like a letter on a split-flap board: two tiles, a crossbar, and the flap line running through. It carries the name and the board in one shape, and stays sharpest at 16px and as an app icon.</p>
+      <div class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-h"/></svg><span class="word">Hindsight</span></div>
+      <div class="tests">
+        <div class="t light"><div><svg width="16" height="16" viewBox="0 0 24 24"><use href="#m-h"/></svg><small>16px</small></div></div>
+        <div class="t light"><div><div class="app"><svg viewBox="0 0 24 24"><use href="#m-h"/></svg></div><small>App icon</small></div></div>
+        <div class="t dark"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-h"/></svg><small>Reversed</small></div></div>
+        <div class="t light blur"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-h"/></svg><small>Blur</small></div></div>
+        <div class="t light"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-h"/></svg><small>One colour</small></div></div>
+        <div class="t light"><div><small>From memory: an H cut in half</small></div></div>
+      </div>
+    </article>
+    <article class="fcard">
+      <h3>3. Slot</h3>
+      <p class="small">A sealed card dropping into its slot: in, closed, and waiting for its date.</p>
+      <div class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-slot"/></svg><span class="word">Hindsight</span></div>
+      <div class="tests">
+        <div class="t light"><div><svg width="16" height="16" viewBox="0 0 24 24"><use href="#m-slot"/></svg><small>16px</small></div></div>
+        <div class="t light"><div><div class="app"><svg viewBox="0 0 24 24"><use href="#m-slot"/></svg></div><small>App icon</small></div></div>
+        <div class="t dark"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-slot"/></svg><small>Reversed</small></div></div>
+        <div class="t light blur"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-slot"/></svg><small>Blur</small></div></div>
+        <div class="t light"><div><svg width="40" height="40" viewBox="0 0 24 24"><use href="#m-slot"/></svg><small>One colour</small></div></div>
+        <div class="t light"><div><small>From memory: a card over a box</small></div></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Near matches and checks</h2>
+  <p class="small">The Flap is closest to generic "card" and "ticket" glyphs in icon sets. The Board H is close to many H monograms, including hotel signs. The Slot is close to ballot-box and mailbox icons, which suggest voting or mail. None of them copies a known logo, as far as I can see. That is not a trademark search: before anyone relies on the mark commercially, a qualified professional must search the official trademark databases. Unwanted meanings in English: none found. Korean and Japanese, the other main audience languages, are not checked yet.</p>
+</main>
+</body>
+</html>

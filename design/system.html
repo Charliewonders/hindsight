@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight design system: Departure board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Public+Sans:wght@400;700&display=swap">
+<style>
+/* ===== Tokens ===== */
+:root{
+  /* Colour roles, day */
+  --canvas:#E8EBE7; --section:#DCE1DB; --card:#F3F5F2;
+  --ink:#14201A; --body:#3A4842;
+  --action:#14201A; --action-hover:#2E3E36; --action-ink:#F3F5F2;
+  --support:#E9B949; --tint:#F1DCA4;
+  --hairline:#C3CBC5; --control:#7E8B84;
+  --danger:#A1281E; --ok:#1E6B45;
+  --board:#16231D; --cell:#22332B; --board-ink:#E9B949; --board-soft:#A9B7AF; --board-ok:#8FD3A8; --board-miss:#F2A094;
+  /* Type: four sizes on a 1.333 modular scale from 14px (steps 0, 1, 3, 6 and 7) */
+  --t1:.875rem; --t2:1.1667rem; --t3:2.074rem; --t4:clamp(3.68rem,8vw,4.9rem);
+  --display:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;
+  --text:'Public Sans','Segoe UI',system-ui,sans-serif;
+  /* Space */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;--s8:40px;--s9:48px;--s10:64px;--s11:80px;--s12:96px;--s13:128px;
+  /* Shape, depth and motion */
+  --r:8px; --dur:200ms; --ease:cubic-bezier(.2,.7,.2,1);
+}
+.night{
+  --canvas:#0F1713; --section:#16211C; --card:#1C2923;
+  --ink:#E7EDE8; --body:#AEBBB3;
+  --action:#E9B949; --action-hover:#F3CD72; --action-ink:#14201A;
+  --support:#E9B949; --tint:#3A3420;
+  --hairline:#2C3A33; --control:#71837A;
+  --danger:#F2A094; --ok:#8FD3A8;
+  --board:#070D0A; --cell:#15201B;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 var(--t2)/1.55 var(--text);font-variant-numeric:tabular-nums}
+::selection{background:var(--tint);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:var(--r)}
+.wrap{max-width:72rem;margin:0 auto;padding:var(--s9) var(--s5) var(--s11)}
+h1{font:700 var(--t3)/1.1 var(--display);margin:0 0 var(--s2)}
+h2{font:700 var(--t2)/1.3 var(--text);margin:var(--s9) 0 var(--s4)}
+p{margin:0 0 var(--s3);max-width:44rem;color:var(--body)}
+.small{font-size:var(--t1);color:var(--body)}
+.panel{background:var(--card);border-radius:var(--r);padding:var(--s6)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:flex-start}
+.cap{display:block;font-size:var(--t1);color:var(--body);margin-top:var(--s1)}
+.two{display:grid;gap:var(--s6)}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+
+/* Swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s3)}
+.swc{border-radius:var(--r);overflow:hidden;background:var(--card)}
+.swc i{display:block;height:56px}
+.swc span{display:block;padding:var(--s2) var(--s3);font-size:var(--t1);color:var(--body)}
+.swc b{display:block;color:var(--ink)}
+
+/* Type */
+.s4{font:700 var(--t4)/.95 var(--display);letter-spacing:-.005em}
+.s3{font:700 var(--t3)/1.1 var(--display)}
+.s2{font-size:var(--t2)}
+.s1{font-size:var(--t1)}
+.spec{display:grid;gap:var(--s4)}
+.spec p{margin:0;max-width:none;color:var(--ink)}
+.spec .cap{margin:0 0 var(--s1)}
+
+/* Icons */
+.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
+.status{display:inline-flex;align-items:center;gap:var(--s2);font-weight:700}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);border-radius:var(--r);font:700 var(--t2)/1 var(--text);border:2px solid var(--action);background:var(--action);color:var(--action-ink);cursor:pointer;text-decoration:none;transition:background-color var(--dur) var(--ease)}
+.btn:hover,.btn.is-hover{background:var(--action-hover);border-color:var(--action-hover)}
+.btn.is-focus{outline:3px solid var(--ink);outline-offset:3px}
+.btn:active,.btn.is-pressed{background:var(--action-hover);border-color:var(--action-hover);transform:translateY(1px)}
+.btn.is-disabled{background:var(--section);border-color:var(--section);color:var(--body);cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:2px}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.secondary.is-hover{background:var(--section)}
+.btn.tertiary{background:transparent;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;padding:0 var(--s2)}
+.btn.tertiary.is-hover{text-decoration-thickness:3px}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Fields */
+.field label{display:block;font-weight:700;margin:0 0 6px}
+.field input{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--canvas);border:2px solid var(--control);border-radius:var(--r);padding:10px 12px}
+.field input.is-focus{border-color:var(--ink);outline:3px solid var(--ink);outline-offset:1px}
+.field input[aria-invalid=true]{border-color:var(--danger)}
+.field input:disabled{background:var(--section);border-style:dashed;color:var(--body)}
+.help{font-size:var(--t1);color:var(--body);margin:6px 0 0}
+.err{display:flex;gap:var(--s2);color:var(--danger);font-weight:700;font-size:var(--t1);margin:var(--s2) 0 0}
+.okmsg{display:flex;gap:var(--s2);color:var(--ok);font-weight:700;font-size:var(--t1);margin:var(--s2) 0 0}
+.fields{display:grid;gap:var(--s5)}
+@media(min-width:900px){.fields{grid-template-columns:1fr 1fr}}
+
+/* Board */
+.board{background:var(--board);color:var(--board-ink);border-radius:var(--r);padding:var(--s5)}
+.brow{display:grid;grid-template-columns:8.5rem 1fr 12rem;gap:var(--s4);align-items:baseline;padding:var(--s2) 0}
+.bhead{color:var(--board-soft);font:700 var(--t1)/1 var(--text);letter-spacing:.06em;text-transform:uppercase}
+.bcell{font:700 var(--t3)/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.brow > .bcell:first-child{white-space:nowrap}
+.bstat{text-align:right}
+.bstat{display:inline-flex;gap:var(--s2);align-items:center;font:700 var(--t2)/1 var(--text);color:var(--board-soft)}
+.bstat.ok{color:var(--board-ok)} .bstat.miss{color:var(--board-miss)} .bstat.ready{color:var(--board-ink)}
+.flaps{display:flex;flex-wrap:wrap;gap:5px}
+.flap{display:inline-grid;place-items:center;width:30px;height:44px;background:var(--cell);border-radius:var(--r);font:700 var(--t3)/1 var(--display);color:var(--board-ink)}
+@media(max-width:700px){.brow{grid-template-columns:1fr;gap:var(--s1);padding:var(--s3) 0}.bhead{display:none}.bstat{text-align:left;order:3}.brow > .bcell:first-child{font-size:var(--t2);color:var(--board-soft)}}
+@media(prefers-reduced-motion:no-preference){.demo .flap{animation:flip .45s var(--ease) both}.demo .flap:nth-child(3n+2){animation-delay:.06s}.demo .flap:nth-child(3n){animation-delay:.12s}}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+
+/* Card */
+.pcard{background:var(--card);border-radius:var(--r);padding:var(--s6)}
+.pcard h3{font:700 var(--t3)/1.1 var(--display);margin:var(--s2) 0 var(--s3)}
+.meta{font-size:var(--t1);color:var(--body);margin:0}
+.night-frame{border-radius:var(--r);padding:var(--s6);background:var(--canvas)}
+table.tok{border-collapse:collapse;width:100%;font-size:var(--t1)}
+table.tok td,table.tok th{text-align:left;padding:6px var(--s2) 6px 0;vertical-align:top}
+table.tok th{color:var(--body)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+    <symbol id="i-hidden" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 20 20 4"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></g></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<main class="wrap">
+  <h1>Hindsight design system</h1>
+  <p>Direction A, Departure board. Tokens first, then every component in every state, then the night theme, designed and measured on its own.</p>
+
+  <h2>Colour roles</h2>
+  <div class="sw">
+    <div class="swc"><i style="background:#E8EBE7"></i><span><b>Canvas</b>#E8EBE7</span></div>
+    <div class="swc"><i style="background:#DCE1DB"></i><span><b>Section</b>#DCE1DB</span></div>
+    <div class="swc"><i style="background:#F3F5F2"></i><span><b>Card</b>#F3F5F2</span></div>
+    <div class="swc"><i style="background:#14201A"></i><span><b>Ink and action</b>#14201A</span></div>
+    <div class="swc"><i style="background:#3A4842"></i><span><b>Body</b>#3A4842</span></div>
+    <div class="swc"><i style="background:#16231D"></i><span><b>Board</b>#16231D</span></div>
+    <div class="swc"><i style="background:#E9B949"></i><span><b>Amber (support)</b>#E9B949, fills and board letters only</span></div>
+    <div class="swc"><i style="background:#F1DCA4"></i><span><b>Tint</b>#F1DCA4, text selection</span></div>
+    <div class="swc"><i style="background:#C3CBC5"></i><span><b>Hairline</b>#C3CBC5, decoration only</span></div>
+    <div class="swc"><i style="background:#7E8B84"></i><span><b>Control border</b>#7E8B84</span></div>
+    <div class="swc"><i style="background:#1E6B45"></i><span><b>Success</b>#1E6B45</span></div>
+    <div class="swc"><i style="background:#A1281E"></i><span><b>Danger</b>#A1281E</span></div>
+  </div>
+
+  <h2>Type: four sizes, two families</h2>
+  <div class="panel spec">
+    <p><span class="cap">Display, Big Shoulders Display 700, 59 to 78px</span><span class="s4">Prove it later.</span></p>
+    <p><span class="cap">Title and board letters, Big Shoulders Display 700, 33px</span><span class="s3">Bitcoin price at the end of 2027</span></p>
+    <p><span class="cap">Body, Public Sans 400 and 700, 18.7px</span><span class="s2">Only a fingerprint goes on the chain, so nobody can read your prediction and you <b>can't change it</b>.</span></p>
+    <p><span class="cap">Small, Public Sans 400, 14px</span><span class="s1">Opens 31 Dec 2027, 12:00 UTC. 0123456789</span></p>
+  </div>
+
+  <h2>Space, shape and motion</h2>
+  <div class="panel">
+    <table class="tok">
+      <tr><th>Space</th><td>4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128 px. Space inside a group is at most half the space between groups.</td></tr>
+      <tr><th>Radius</th><td>8px everywhere.</td></tr>
+      <tr><th>Depth</th><td>No shadows. Surfaces step by lightness: canvas, section, card. The board is the one dark surface.</td></tr>
+      <tr><th>Motion</th><td>200ms ease-out, transform and opacity only. The one signature moment, the flap flip, runs 450ms per flap. People who turn off motion see the finished fingerprint at once.</td></tr>
+      <tr><th>Icons</th><td>One set, 24px grid, 2px stroke, round ends, shown at 20px beside words. Every status pairs an icon with words.</td></tr>
+    </table>
+  </div>
+
+  <h2>Buttons</h2>
+  <div class="panel">
+    <div class="row">
+      <span><a class="btn" href="#">Seal it</a><span class="cap">Default</span></span>
+      <span><a class="btn is-hover" href="#">Seal it</a><span class="cap">Hover</span></span>
+      <span><a class="btn is-focus" href="#">Seal it</a><span class="cap">Focus</span></span>
+      <span><a class="btn is-pressed" href="#">Seal it</a><span class="cap">Pressed</span></span>
+      <span><span class="btn is-disabled" aria-disabled="true">Seal it</span><span class="cap">Disabled</span></span>
+      <span><span class="btn" aria-busy="true"><svg class="ic spin"><use href="#i-spin"/></svg>Sealing</span><span class="cap">Loading</span></span>
+      <span><span class="btn" style="background:var(--ok);border-color:var(--ok)"><svg class="ic"><use href="#i-check"/></svg>Sealed</span><span class="cap">Success</span></span>
+    </div>
+    <div class="row" style="margin-top:var(--s5)">
+      <span><a class="btn secondary" href="#">Download my key</a><span class="cap">Secondary</span></span>
+      <span><a class="btn secondary is-hover" href="#">Download my key</a><span class="cap">Secondary hover</span></span>
+      <span><a class="btn tertiary" href="#">Load a key file</a><span class="cap">Tertiary</span></span>
+    </div>
+  </div>
+
+  <h2>Fields</h2>
+  <div class="panel fields">
+    <div class="field"><label for="f1">Topic, everyone sees this</label><input id="f1" placeholder="Bitcoin price at the end of 2027"><p class="help">A short public label. The prediction itself stays secret.</p></div>
+    <div class="field"><label for="f2">Topic, everyone sees this</label><input id="f2" class="is-focus" value="Bitcoin price at the end of 2027"><p class="help">Focus</p></div>
+    <div class="field"><label for="f3">Topic, everyone sees this</label><input id="f3" aria-invalid="true" aria-describedby="f3e"><p class="err" id="f3e"><svg class="ic"><use href="#i-alert"/></svg>Add a short public topic, for example: Bitcoin price at the end of 2027.</p></div>
+    <div class="field"><label for="f4">Opens on</label><input id="f4" disabled value="31 Dec 2027"><p class="help">Disabled: dashed border and muted text, not just faded.</p></div>
+    <div class="field"><label for="f5">Key file</label><input id="f5" value="hindsight-key-bitcoin.txt"><p class="okmsg"><svg class="ic"><use href="#i-check"/></svg>Key loaded: Bitcoin price at the end of 2027</p></div>
+  </div>
+
+  <h2>The board, with every status</h2>
+  <div class="board" role="table" aria-label="Sample board with every status">
+    <div class="brow bhead" role="row"><span role="columnheader">Opens</span><span class="btopic" role="columnheader">Topic</span><span role="columnheader">Status</span></div>
+    <div class="brow" role="row"><span class="bcell" role="cell">31 Dec 27</span><span class="bcell btopic" role="cell">Bitcoin price at the end of 2027</span><span class="bstat" role="cell"><svg class="ic"><use href="#i-lock"/></svg>Sealed</span></div>
+    <div class="brow" role="row"><span class="bcell" role="cell">07 Dec 26</span><span class="bcell btopic" role="cell">First snow in Seoul</span><span class="bstat ready" role="cell"><svg class="ic"><use href="#i-unlock"/></svg>Ready to open</span></div>
+    <div class="brow" role="row"><span class="bcell" role="cell">01 Dec 26</span><span class="bcell btopic" role="cell">Testnet block height by December</span><span class="bstat" role="cell"><svg class="ic"><use href="#i-clock"/></svg>Awaiting verdict</span></div>
+    <div class="brow" role="row"><span class="bcell" role="cell">01 Jul 27</span><span class="bcell btopic" role="cell">Gno.land growth by mid 2027</span><span class="bstat ok" role="cell"><svg class="ic"><use href="#i-target"/></svg>Called it</span></div>
+    <div class="brow" role="row"><span class="bcell" role="cell">15 Nov 26</span><span class="bcell btopic" role="cell">Hackathon winner announced early</span><span class="bstat miss" role="cell"><svg class="ic"><use href="#i-cross"/></svg>Missed</span></div>
+    <div class="brow" role="row"><span class="bcell" role="cell">01 Oct 26</span><span class="bcell btopic" role="cell">Token price by October</span><span class="bstat" role="cell"><svg class="ic"><use href="#i-hidden"/></svg>Kept closed</span></div>
+    <p class="small" style="color:var(--board-soft);margin:var(--s4) 0 0">Sample board.</p>
+  </div>
+  <h2>The signature moment: words flip into their fingerprint</h2>
+  <div class="board demo">
+    <div class="flaps" aria-label="Sample fingerprint">
+      <span class="flap">2</span><span class="flap">F</span><span class="flap">E</span><span class="flap">8</span><span class="flap">E</span><span class="flap">9</span><span class="flap">C</span><span class="flap">7</span><span class="flap">4</span><span class="flap">B</span><span class="flap">A</span><span class="flap">8</span><span class="flap">3</span><span class="flap">6</span><span class="flap">6</span><span class="flap">4</span>
+    </div>
+    <p class="small" style="color:var(--board-soft);margin:var(--s4) 0 0">Sample. On the real page, each flap first shows a letter of your prediction, then flips to the fingerprint character, left to right. Total under 1.5 seconds. People who turn off motion see the finished fingerprint straight away.</p>
+  </div>
+
+  <h2>Cards</h2>
+  <div class="two">
+    <div class="pcard"><span class="status"><svg class="ic"><use href="#i-lock"/></svg>Sealed</span><h3>Bitcoin price at the end of 2027</h3><p class="meta">Opens 31 Dec 2027, 12:00 UTC. By g1tq49…zzhv. Sample.</p></div>
+    <div class="pcard"><span class="status" style="color:var(--ok)"><svg class="ic"><use href="#i-target"/></svg>Called it</span><h3>Gno.land growth by mid 2027</h3><p class="meta">2 right, 1 wrong. The text matches its seal. Sample.</p></div>
+  </div>
+
+  <h2>Night theme, designed separately</h2>
+  <div class="night night-frame">
+    <div class="two">
+      <div class="pcard"><span class="status" style="color:var(--ok)"><svg class="ic"><use href="#i-target"/></svg>Called it</span><h3 style="color:var(--ink)">Gno.land growth by mid 2027</h3><p class="meta">2 right, 1 wrong. The text matches its seal. Sample.</p>
+        <div class="row" style="margin-top:var(--s5)"><a class="btn" href="#">Seal it</a><a class="btn secondary" href="#">Download my key</a></div></div>
+      <div class="pcard field"><label for="n1" style="color:var(--ink)">Topic, everyone sees this</label><input id="n1" aria-invalid="true"><p class="err"><svg class="ic"><use href="#i-alert"/></svg>Add a short public topic.</p></div>
+    </div>
+    <p class="small" style="margin-top:var(--s5)">At night the button turns amber, because a dark-green button would vanish against the dark page. At night the board blends into the page, so the amber letters and the flaps carry it instead of the panel edge.</p>
+  </div>
+</main>
+</body>
+</html>
