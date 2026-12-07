@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight direction B: Fingerprint tiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Manrope:wght@400;700&display=swap">
+<style>
+:root{--canvas:#F0EDF3;--section:#E5E0EA;--card:#F8F6FA;--ink:#241A2B;--body:#4A3F52;--action:#5B2A6E;--action-hover:#47205A;--action-ink:#F8F6FA;--support:#8AA38B;--tint:#CDBCD8;--hairline:#8A7E94;--danger:#A3263A;--ok:#3E6B40;--display:'Unbounded','Segoe UI',sans-serif;--text:'Manrope','Segoe UI',sans-serif;--t1:.875rem;--t2:1.0625rem;--t3:1.625rem;--t4:clamp(2.75rem,7vw,5.5rem);--track3:-.02em;--track4:-.04em;--r:8px;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 var(--t2)/1.55 var(--text);font-variant-numeric:tabular-nums}
+::selection{background:var(--tint);color:var(--ink)}
+a{color:var(--action);text-decoration-thickness:2px;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:var(--r)}
+.wrap{max-width:72rem;margin:0 auto;padding:0 20px}
+.tilebar{background:var(--section);color:var(--body);font-size:var(--t1)}
+.tilebar .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;min-height:52px;padding-top:8px;padding-bottom:8px}
+.tilebar b{color:var(--ink)}
+.sample{font-size:var(--t1);color:var(--body)}
+.ic{width:20px;height:20px;flex:none}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.sheet{padding-top:56px;padding-bottom:72px}
+.sheet h2{font:700 var(--t1)/1.3 var(--text);color:var(--body);margin:0 0 16px}
+.grid{display:grid;gap:24px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border-radius:var(--r);padding:24px}
+.card h3{font:700 var(--t3)/1.2 var(--display);margin:8px 0 12px;letter-spacing:var(--track3)}
+.meta{color:var(--body);font-size:var(--t1);margin:0}
+.verdict{display:flex;flex-wrap:wrap;gap:4px 16px;white-space:nowrap;margin-top:16px;color:var(--body);font-size:var(--t1)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btnlabel{display:block;font-size:var(--t1);color:var(--body);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r);font:700 var(--t2)/1 var(--text);border:2px solid var(--action);background:var(--action);color:var(--action-ink);cursor:pointer;text-decoration:none}
+.btn.is-hover{background:var(--action-hover);border-color:var(--action-hover)}
+.btn.is-focus{outline:3px solid var(--ink);outline-offset:3px}
+.btn.is-pressed{background:var(--action-hover);border-color:var(--action-hover);transform:translateY(1px)}
+.btn.is-disabled{background:var(--section);border-color:var(--section);color:var(--body);cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:2px}
+.btn.secondary{background:transparent;color:var(--action)}
+.btn.tertiary{background:transparent;border-color:transparent;color:var(--action);text-decoration:underline;padding:0 8px}
+.field label{display:block;font-weight:700;margin:0 0 6px}
+.field input{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--canvas);border:2px solid var(--hairline);border-radius:var(--r);padding:10px 12px}
+.field input[aria-invalid=true]{border-color:var(--danger)}
+.err{display:flex;gap:8px;align-items:flex-start;color:var(--danger);font-weight:700;font-size:var(--t1);margin:8px 0 0}
+.err .ic{margin-top:1px}
+.spec{display:grid;gap:18px}
+.spec p{margin:0}
+.spec .k{display:block;font-size:var(--t1);color:var(--body)}
+.s4{font:700 var(--t4)/1 var(--display);letter-spacing:var(--track4)}
+.s3{font:700 var(--t3)/1.2 var(--display);letter-spacing:var(--track3)}
+.s2{font-size:var(--t2)}
+.s1{font-size:var(--t1)}
+.sig{margin-top:12px;color:var(--body);font-size:var(--t1);max-width:40rem}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background-color .15s ease-out}}
+
+
+.hero{padding:56px 20px 8px;display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr}}
+.hero h1{font:700 var(--t4)/1 var(--display);margin:0 0 20px;letter-spacing:var(--track4);text-wrap:balance}
+.lead{max-width:34rem;color:var(--body);margin:0 0 24px}
+.face{background:var(--section);border-radius:var(--r);padding:24px}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:400px;margin:0 auto}
+.tile{aspect-ratio:1;border-radius:var(--r)}
+.t0{background:var(--tint)}.t1{background:var(--support)}.t2{background:var(--action)}
+.facecap{font-size:var(--t1);color:var(--body);margin:16px 0 0;text-align:center}
+@media(prefers-reduced-motion:no-preference){.tile{animation:pop .4s ease-out both}.tile:nth-child(4n){animation-delay:.08s}.tile:nth-child(3n+1){animation-delay:.16s}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+</style>
+</head>
+<body>
+<div class="tilebar"><div class="wrap"><b>Direction B of 3: Fingerprint tiles</b><span>Every prediction gets a face: its fingerprint drawn as 64 tiles, the thing you share when you call it.</span></div></div>
+
+<header class="hero wrap">
+  <div>
+    <h1>Call it now. Prove it later.</h1>
+    <p class="lead">Seal a prediction for 2027 on Gno.land. Nobody can read it, you can't change it, and on the day everyone judges it.</p>
+    <a class="btn" href="#">Seal a prediction</a>
+  </div>
+  <figure class="face" style="margin:0">
+    <div class="tiles" role="img" aria-label="A sample fingerprint drawn as 64 tiles"><span class="tile t0"></span><span class="tile t2"></span><span class="tile t2"></span><span class="tile t1"></span><span class="tile t2"></span><span class="tile t1"></span><span class="tile t2"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t1"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t1"></span><span class="tile t1"></span><span class="tile t2"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t1"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t2"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t1"></span><span class="tile t1"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t0"></span><span class="tile t2"></span><span class="tile t0"></span><span class="tile t1"></span><span class="tile t0"></span><span class="tile t1"></span></div>
+    <figcaption class="facecap">This prediction's fingerprint, one tile per character. Sample. Signature moment: the tiles appear as you seal, and change completely if one letter changes.</figcaption>
+  </figure>
+</header>
+
+<section class="sheet wrap" aria-label="Style tile parts">
+  <div class="grid">
+    <div>
+      <h2>A prediction card</h2>
+      <div class="card">
+        <span class="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Sealed</span>
+        <h3>Bitcoin price at the end of 2027</h3>
+        <p class="meta">Opens 31 Dec 2027, 12:00 UTC. By g1tq49…zzhv.</p>
+        <p class="sample">Sample</p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <span class="status" style="color:var(--ok)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg> Called it</span>
+        <h3>Gno.land growth by mid 2027</h3>
+        <p class="meta">"Gno.land mainnet passes 1,000 deployed realms before July 2027."</p>
+        <div class="verdict"><span>2 right</span><span>1 wrong</span><span>The text matches its seal</span></div>
+        <p class="sample">Sample</p>
+      </div>
+    </div>
+    <div>
+      <h2>Buttons, in every state</h2>
+      <div class="card">
+        <div class="btns">
+          <span><a class="btn" href="#">Seal it</a><span class="btnlabel">Default</span></span>
+          <span><a class="btn is-hover" href="#">Seal it</a><span class="btnlabel">Hover</span></span>
+          <span><a class="btn is-focus" href="#">Seal it</a><span class="btnlabel">Focus</span></span>
+          <span><a class="btn is-pressed" href="#">Seal it</a><span class="btnlabel">Pressed</span></span>
+          <span><span class="btn is-disabled" aria-disabled="true">Seal it</span><span class="btnlabel">Disabled</span></span>
+          <span><span class="btn" aria-busy="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg> Sealing</span><span class="btnlabel">Loading</span></span>
+        </div>
+        <div class="btns" style="margin-top:20px">
+          <span><a class="btn secondary" href="#">Download my key</a><span class="btnlabel">Secondary</span></span>
+          <span><a class="btn tertiary" href="#">Load a key file</a><span class="btnlabel">Tertiary</span></span>
+        </div>
+      </div>
+      <h2 style="margin-top:32px">A form field with an error</h2>
+      <div class="card field">
+        <label for="t-b">Topic, everyone sees this</label>
+        <input id="t-b" aria-invalid="true" aria-describedby="e-b" placeholder="Bitcoin price at the end of 2027">
+        <p class="err" id="e-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg> Add a short public topic, for example: Bitcoin price at the end of 2027.</p>
+      </div>
+    </div>
+  </div>
+  <h2 style="margin-top:40px">Type: the only four sizes</h2>
+  <div class="card spec">
+    <p><span class="k">Display, Unbounded 700, 88px</span><span class="s4">Prove it later.</span></p>
+    <p><span class="k">Title, Unbounded 700, 26px</span><span class="s3">Gno.land growth by mid 2027</span></p>
+    <p><span class="k">Body, Manrope 400 and 700, 17px</span><span class="s2">Only a fingerprint goes on the chain, so nobody can read your prediction and you <b>can't change it</b>.</span></p>
+    <p><span class="k">Small, Manrope 400, 14px</span><span class="s1">Opens 31 Dec 2027, 12:00 UTC. 0123456789</span></p>
+  </div>
+</section>
+</body>
+</html>
