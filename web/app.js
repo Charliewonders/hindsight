@@ -6,7 +6,7 @@
 // For local testing: ?gnoweb=http://127.0.0.1:8888&realm=/r/charliewonders/hindsight
 const DEFAULTS = {
   gnoweb: "https://onyx.testnets.gno.land",
-  realm: "/r/charliewonders/hindsight",
+  realm: "/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight",
 };
 const STORE = "hindsight:keys";
 const MIN_LEAD_MS = 10 * 60 * 1000;

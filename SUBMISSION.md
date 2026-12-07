@@ -18,7 +18,7 @@ Submitting is yours to do: on [the hackathon page](https://dorahacks.io/hackatho
 
 **One-line description:** Seal a prediction today, open it later, and prove you called it, on Gno.land.
 
-**Deployment link:** `https://latest.testnets.gno.land/r/<address>/hindsight`
+**Deployment link:** `https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight`
 
 **Seal maker:** `https://charliewonders.github.io/hindsight/`
 
