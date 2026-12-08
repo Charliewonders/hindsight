@@ -78,3 +78,8 @@ document.getElementById("judgeForm").addEventListener("submit", async (ev) => {
     judgeSay("bad", "Adena answered with an error: " + e.message);
   }
 });
+
+// Every link to another website opens in a new tab, so nobody loses this page.
+for (const a of document.querySelectorAll("a[href]")) {
+  if (a.host && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+}

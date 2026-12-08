@@ -491,4 +491,10 @@ function init() {
   setInterval(renderKeys, 60000); // countdowns change once a minute
 }
 
+// Every link to another website opens in a new tab, so nobody loses this page.
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest && ev.target.closest("a[href]");
+  if (a && a.host && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+}, true);
+
 init();
