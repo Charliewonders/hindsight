@@ -1,5 +1,16 @@
 // Guide page: checks whether this browser lets pages reach the Adena wallet.
 "use strict";
+async function connectAdena(adena) {
+  // Ask for Onyx by name first, then the active network. Some Adena installs
+  // answer 9000 to one form and not the other; an existing connection is fine.
+  let est = null;
+  for (const args of [["Hindsight", ["onyx-1"]], ["Hindsight"]]) {
+    try { est = await adena.AddEstablish(...args); } catch (e) { est = { code: 9000, message: e.message }; }
+    if (est && (est.code === 0 || est.code === 4001)) return est;
+  }
+  return est;
+}
+
 const SVGNS = "http://www.w3.org/2000/svg";
 function icon(name) {
   const svg = document.createElementNS(SVGNS, "svg");
@@ -23,10 +34,12 @@ document.getElementById("checkWallet").addEventListener("click", async () => {
   const adena = await waitForAdena(2000);
   if (!adena) return say("bad", "This browser doesn't let pages see Adena. Check it's switched on with Site access set to On all sites, then reload.");
   try {
-    const est = await adena.AddEstablish("Hindsight");
-    if (est && est.code !== 0 && est.code !== 4001) return say("bad", "Adena is here, but the connection was refused: " + est.message);
+    const est = await connectAdena(adena);
     const acc = await adena.GetAccount();
-    if (!acc || acc.code !== 0) return say("bad", "Adena is here but locked, or has no account. Unlock it and check again.");
+    if (!acc || acc.code !== 0) {
+      if (est && est.code !== 0 && est.code !== 4001) return say("bad", "Adena is here but refused to connect (code " + est.code + "). In Adena open Settings, Change Network, turn on Testnet Mode, pick Onyx, then check again.");
+      return say("bad", "Adena is here but locked, or has no account (code " + (acc && acc.code) + "). Unlock it and check again.");
+    }
     const chain = acc.data.chainId || "unknown";
     if (chain !== "onyx-1") return say("bad", "Connected as " + acc.data.address.slice(0, 8) + "…, but Adena is on " + chain + ". Switch it to Onyx. Hindsight will also ask to switch when you seal.");
     say("ok", "All set. Connected as " + acc.data.address.slice(0, 8) + "… on Onyx.");
@@ -52,15 +65,14 @@ document.getElementById("judgeForm").addEventListener("submit", async (ev) => {
   if (!adena) return judgeSay("bad", "This browser doesn't let pages see Adena. See the wallet check in part 1.");
   judgeSay("wait", "Waiting for Adena. Approve the request there.");
   try {
-    const est = await adena.AddEstablish("Hindsight");
-    if (est && est.code !== 0 && est.code !== 4001) return judgeSay("bad", "Adena didn't connect: " + est.message);
+    await connectAdena(adena);
     const acc = await adena.GetAccount();
-    if (!acc || acc.code !== 0) return judgeSay("bad", "Adena is locked or has no account. Unlock it and try again.");
+    if (!acc || acc.code !== 0) return judgeSay("bad", "Adena didn't connect or is locked (code " + (acc && acc.code) + "). See the wallet check in part 1.");
     const res = await adena.DoContract({
       messages: [{ type: "/vm.m_call", value: { caller: acc.data.address, send: "", pkg_path: PKG, func: "Judge", args: [id, verdict] } }],
       memo: "", networkInfo: CHAIN,
     }, { isVisibleResult: false });
-    if (!res || res.code !== 0) return judgeSay("bad", "Gno.land didn't accept the vote: " + (res && res.message) + ". It may not be opened yet, or you already voted.");
+    if (!res || res.code !== 0) return judgeSay("bad", "Gno.land didn't accept the vote (Adena code " + (res && res.code) + ": " + (res && res.message) + ")" + ". It may not be opened yet, or you already voted.");
     judgeSay("ok", "Vote counted: you marked prediction " + id + " as " + verdict + ".");
   } catch (e) {
     judgeSay("bad", "Adena answered with an error: " + e.message);

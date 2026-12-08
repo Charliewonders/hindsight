@@ -46,18 +46,29 @@ function waitForAdena(ms = 2000) {
 class WalletError extends Error {
   constructor(kind, detail) { super(detail || kind); this.kind = kind; }
 }
+async function connectAdena(adena) {
+  // Ask for Onyx by name first, then the active network. Some Adena installs
+  // answer 9000 to one form and not the other; an existing connection is fine.
+  let est = null;
+  for (const args of [["Hindsight", ["onyx-1"]], ["Hindsight"]]) {
+    try { est = await adena.AddEstablish(...args); } catch (e) { est = { code: 9000, message: e.message }; }
+    if (est && (est.code === 0 || est.code === 4001)) return est;
+  }
+  return est;
+}
 async function callRealm(func, args) {
   const adena = await waitForAdena();
   if (!adena) throw new WalletError("missing");
-  const est = await adena.AddEstablish("Hindsight");
-  if (est && est.code !== 0 && est.code !== 4001) throw new WalletError("refused", est.message);
+  const est = await connectAdena(adena);
   const acc = await adena.GetAccount();
+  if ((!acc || acc.code !== 0) && est && est.code !== 0 && est.code !== 4001) throw new WalletError("refused", "Adena code " + est.code + ": " + est.message);
   if (!acc || acc.code !== 0 || !acc.data || !acc.data.address) throw new WalletError("locked", acc && acc.message);
   const res = await adena.DoContract({
     messages: [{ type: "/vm.m_call", value: { caller: acc.data.address, send: "", pkg_path: pkgPath(), func, args } }],
     memo: "",
     networkInfo: CHAIN,
   }, { isVisibleResult: false });
+  if (!res || res.code !== 0) { if (res) res.message = "Adena code " + res.code + ": " + res.message; }
   if (!res || res.code !== 0) throw new WalletError(/reject|cancel/i.test(res && (res.type + res.message)) ? "cancelled" : "failed", res && res.message);
   return res.data || {};
 }
@@ -65,7 +76,7 @@ function walletMessage(err) {
   switch (err.kind) {
     case "missing": return "Adena isn't in this browser. Install it from adena.app, reload this page, or use the Gno.land page link below.";
     case "locked": return "Adena is locked or has no account. Open Adena, unlock it, then try again.";
-    case "refused": return "Adena didn't connect to this site. Try again and click Connect in the Adena window.";
+    case "refused": return "Adena didn't connect (" + err.message + "). In Adena open Settings, Change Network, turn on Testnet Mode and pick Onyx, then try again.";
     case "cancelled": return "You cancelled in Adena. Nothing was sent.";
     default: return "Gno.land didn't accept it: " + (err.message || "unknown error") + ". Check you have test GNOT from faucet.gno.land, then try again.";
   }
