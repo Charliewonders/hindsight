@@ -27,7 +27,7 @@ const oneLine = (s) => s.replace(/\r\n|\r|\n|\t/g, " ").replace(/ {2,}/g, " ").t
 const realmURL = (suffix) => config.gnoweb + config.realm + suffix;
 const helpLink = (fn, args) => {
   const qs = new URLSearchParams(args).toString();
-  return realmURL("$help&func=" + fn + (qs ? "&" + qs : ""));
+  return realmURL("$help&func=" + fn + (qs ? "&" + qs : "")) + "#func-" + fn;
 };
 
 function newSecret() {
