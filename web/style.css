@@ -118,6 +118,7 @@ h3{font:700 var(--t2)/1.3 var(--text);margin-bottom:var(--s2)}
 .bstat{display:inline-flex;justify-content:flex-end;gap:var(--s2);align-items:center;font:700 var(--t2)/1.2 var(--text);color:var(--board-soft)}
 .bstat .ic{position:relative;top:1px}
 .bstat.ready{color:var(--board-ink)}
+.bstat.warn{color:var(--board-bad)}
 .bmsg{grid-column:2 / -1;margin:0;color:var(--board-ink)}
 .bmsg:empty{display:none}
 .board .msg.okc{color:var(--board-ok)}

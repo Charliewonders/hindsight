@@ -1,6 +1,6 @@
-// Hindsight seal maker. Everything here runs in your browser: no network
-// calls, no analytics. Signing goes through your Adena wallet extension, or
-// through a link to the Gno.land website if Adena is not available.
+// Hindsight seal maker. Your words and secret never leave this browser. The
+// page asks the Gno.land RPC (read-only) whether each fingerprint is really on
+// chain, and signs through your Adena wallet. No analytics.
 "use strict";
 
 // Set REALM to the deployed path, for example "/r/g1abc.../hindsight".
@@ -101,6 +101,43 @@ async function withWallet(button, statusNode, busyText, func, args, doneText) {
   } finally {
     button.removeAttribute("aria-busy");
   }
+}
+
+// What Gno.land actually holds. The board shows a row as sealed only when the
+// chain says so, never just because the key is saved in this browser.
+const RPC = "https://rpc.onyx.testnets.gno.land";
+const onChain = new Map(); // fingerprint -> true | false | "error"
+async function qeval(expr) {
+  const data = btoa(pkgPath() + "." + expr);
+  const url = RPC + "/abci_query?path=%22vm/qeval%22&data=%22" + encodeURIComponent(data) + "%22";
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("RPC " + r.status);
+  const base = (await r.json()).result.response.ResponseBase;
+  if (base.Error) throw new Error(base.Log || "query failed");
+  return atob(base.Data || "");
+}
+async function isSealed(fp) {
+  if (!/^[0-9a-f]{64}$/.test(fp)) return false;
+  return (await qeval('byFingerprint.Has("' + fp + '")')).startsWith("(true");
+}
+async function refreshChain() {
+  const keys = loadKeys();
+  await Promise.all(keys.map(async (k) => {
+    try { onChain.set(k.fingerprint, await isSealed(k.fingerprint)); }
+    catch { if (!onChain.has(k.fingerprint)) onChain.set(k.fingerprint, "error"); }
+  }));
+  renderKeys();
+}
+function sealOnChain(k, button, statusNode) {
+  return withWallet(button, statusNode, "Waiting for Adena. Approve the request there.",
+    "Seal", [k.fingerprint, k.topic, String(k.opensAt)], "Sealed on Gno.land. Checking the chain now.")
+    .then((data) => {
+      if (!data) return null;
+      onChain.set(k.fingerprint, true);
+      renderKeys();
+      setTimeout(refreshChain, 6000);
+      return data;
+    });
 }
 
 function newSecret() {
@@ -249,15 +286,34 @@ function renderKeys() {
   for (const k of keys) {
     const li = el("li", "brow");
     const when = new Date(k.opensAt * 1000);
-    const ready = now >= k.opensAt * 1000;
+    const state = onChain.get(k.fingerprint); // undefined while checking
+    const sealed = state === true;
+    const ready = sealed && now >= k.opensAt * 1000;
+    const late = state === false && now >= k.opensAt * 1000 - MIN_LEAD_MS;
     const whenCell = el("span", "bwhen");
     whenCell.append(el("span", "bcell bdate", boardDate(when)), el("span", "btime", boardTime(when)));
     const topic = el("span", "bcell btopic", k.topic);
     const stat = el("span", "bstat" + (ready ? " ready" : ""));
-    stat.append(icon(ready ? "i-unlock" : "i-lock"), document.createTextNode(ready ? "Ready to open" : "Sealed"),
-      el("span", "bleft", ready ? graceLeft(k.opensAt * 1000 + GRACE_MS - now) : "Opens " + inTime(k.opensAt * 1000 - now)));
+    let label, sub, ic;
+    if (state === undefined) { ic = "i-hidden"; label = "Checking Gno.land"; sub = "One moment"; }
+    else if (state === "error") { ic = "i-alert"; label = "Can't reach Gno.land"; sub = "Status unknown, try again soon"; }
+    else if (state === false && late) { ic = "i-alert"; label = "Never sealed"; sub = "Too late to seal this one"; }
+    else if (state === false) { ic = "i-alert"; label = "Not sealed yet"; sub = "Only saved in this browser"; }
+    else if (ready) { ic = "i-unlock"; label = "Ready to open"; sub = graceLeft(k.opensAt * 1000 + GRACE_MS - now); }
+    else { ic = "i-lock"; label = "Sealed"; sub = "Opens " + inTime(k.opensAt * 1000 - now); }
+    stat.className = "bstat" + (ready ? " ready" : "") + (state === false || state === "error" ? " warn" : "");
+    stat.append(icon(ic), document.createTextNode(label), el("span", "bleft", sub));
     const actions = el("div", "bacts");
     let openStatus = null;
+    if (state === false && !late) {
+      const sealBtn = el("button", "btn", "Seal with Adena");
+      sealBtn.type = "button";
+      sealBtn.setAttribute("aria-label", "Seal " + k.topic + " with Adena");
+      openStatus = el("p", "msg with-ic bmsg");
+      openStatus.setAttribute("role", "status");
+      sealBtn.addEventListener("click", () => sealOnChain(k, sealBtn, openStatus));
+      actions.append(sealBtn);
+    }
     if (ready) {
       const open = el("button", "btn", "Open with Adena");
       open.type = "button";
@@ -428,6 +484,7 @@ async function onSeal(ev) {
   const keys = loadKeys().filter((k) => k.fingerprint !== fp);
   keys.push(current);
   saveKeys(keys);
+  onChain.set(fp, false);
   renderKeys();
 
   $("fpOut").textContent = fp;
@@ -476,19 +533,18 @@ function init() {
     saveKeys(keys);
     renderKeys();
     $("loadStatus").textContent = "Key loaded: " + k.topic;
+    refreshChain();
   });
   $("sealAdena").addEventListener("click", async () => {
     if (!current) return;
-    const k = current;
-    const data = await withWallet($("sealAdena"), $("sealStatus"), "Waiting for Adena. Approve the request there.",
-      "Seal", [k.fingerprint, k.topic, String(k.opensAt)], "Sealed on Gno.land. It opens on its day, and your board below counts down to it.");
-    if (data) { k.sealedTx = data.hash || "sent"; saveKeys(loadKeys().map((x) => x.fingerprint === k.fingerprint ? k : x)); renderKeys(); }
+    await sealOnChain(current, $("sealAdena"), $("sealStatus"));
   });
   $("boardLink").href = realmURL(":board");
   buildHeroBoard();
   tickClock();
   renderKeys();
-  setInterval(renderKeys, 60000); // countdowns change once a minute
+  refreshChain();
+  setInterval(refreshChain, 60000); // countdowns and chain status, once a minute
 }
 
 // Every link to another website opens in a new tab, so nobody loses this page.
