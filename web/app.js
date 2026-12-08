@@ -76,16 +76,44 @@ function walletMessage(err) {
   switch (err.kind) {
     case "missing": return "Adena isn't in this browser. Install it from adena.app, reload this page, or use the Gno.land page link below.";
     case "locked": return "Adena is locked or has no account. Open Adena, unlock it, then try again.";
-    case "refused": return "Adena didn't connect (" + err.message + "). In Adena open Settings, Change Network, turn on Testnet Mode and pick Onyx, then try again.";
+    case "refused": return /9000/.test(err.message)
+      ? "Adena hit an error inside the extension (code 9000), so nothing was sent. To fix it: open chrome://extensions in a new tab, switch Adena off and on, reload this page and try again. Or skip Adena: copy the command below and run it in PowerShell."
+      : "Adena didn't connect (" + err.message + "). In Adena open Settings, Change Network, turn on Testnet Mode and pick Onyx, then try again. Or copy the command below and run it in PowerShell.";
     case "cancelled": return "You cancelled in Adena. Nothing was sent.";
-    default: return "Gno.land didn't accept it: " + (err.message || "unknown error") + ". Check you have test GNOT from faucet.gno.land, then try again.";
+    default: return /1001/.test(err.message || "")
+      ? "Adena already has a request waiting. Open Adena, approve or reject it, then try again."
+      : "Gno.land didn't accept it: " + (err.message || "unknown error") + ". Check you have test GNOT from faucet.gno.land, then try again, or copy the command below and run it in PowerShell.";
   }
 }
+// The way that never needs Adena: the same call as one gnokey command for
+// PowerShell. The person pastes it and types their own key password there.
+function psq(v) { return "'" + String(v).replace(/'/g, "''") + "'"; }
+function gnokeyCommand(func, args) {
+  return '& "$env:USERPROFILE\\tools\\bin\\gnokey.exe" maketx call -pkgpath ' + pkgPath() + " -func " + func + " " +
+    args.map((a) => "-args " + psq(a)).join(" ") +
+    " -gas-fee 1000000ugnot -gas-wanted 30000000 -broadcast -chainid " + CHAIN.chainId + " -remote " + CHAIN.rpcUrl + " hindsight";
+}
+function cliFallback(func, args) {
+  const box = el("span", "cli");
+  const cmd = gnokeyCommand(func, args);
+  const btn = el("button", "btn secondary", "Copy PowerShell command");
+  btn.type = "button";
+  const note = el("span", "clinote", "");
+  note.setAttribute("role", "status");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(cmd); note.textContent = "Copied. Paste it into PowerShell, press Enter, type your gnokey password, then reload this page."; }
+    catch { note.textContent = "Copy was blocked. Select the command below and copy it by hand."; }
+  });
+  const code = el("code", "clicode", cmd);
+  box.append(btn, note, code);
+  return box;
+}
+
 function setStatus(node, kind, text) {
   node.replaceChildren();
-  node.className = "msg with-ic" + (kind === "ok" ? " okc" : kind === "bad" ? " badc" : "");
+  node.className = "msg with-ic" + (node.classList.contains("bmsg") ? " bmsg" : "") + (kind === "ok" ? " okc" : kind === "bad" ? " badc" : "");
   if (kind) node.append(icon(kind === "ok" ? "i-check" : kind === "bad" ? "i-alert" : "i-lock"));
-  node.append(document.createTextNode(text));
+  node.append(el("span", "mtext", text));
 }
 async function withWallet(button, statusNode, busyText, func, args, doneText) {
   if (button.getAttribute("aria-busy") === "true") return null;
@@ -97,6 +125,7 @@ async function withWallet(button, statusNode, busyText, func, args, doneText) {
     return data;
   } catch (e) {
     setStatus(statusNode, "bad", e instanceof WalletError ? walletMessage(e) : "Something went wrong in the wallet: " + e.message);
+    if (!(e instanceof WalletError && e.kind === "cancelled")) statusNode.append(cliFallback(func, args));
     return null;
   } finally {
     button.removeAttribute("aria-busy");
