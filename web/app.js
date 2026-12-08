@@ -1,5 +1,6 @@
 // Hindsight seal maker. Everything here runs in your browser: no network
-// calls, no analytics. The page only builds links to the Gno.land website.
+// calls, no analytics. Signing goes through your Adena wallet extension, or
+// through a link to the Gno.land website if Adena is not available.
 "use strict";
 
 // Set REALM to the deployed path, for example "/r/g1abc.../hindsight".
@@ -29,6 +30,67 @@ const helpLink = (fn, args) => {
   const qs = new URLSearchParams(args).toString();
   return realmURL("$help&func=" + fn + (qs ? "&" + qs : "")) + "#func-" + fn;
 };
+
+// Adena wallet: sign straight from this page (docs.adena.app, DoContract).
+const CHAIN = { chainId: "onyx-1", rpcUrl: "https://rpc.onyx.testnets.gno.land:443" };
+const pkgPath = () => "gno.land" + config.realm;
+function waitForAdena(ms = 2000) {
+  return new Promise((resolve) => {
+    if (window.adena) return resolve(window.adena);
+    const t0 = Date.now();
+    const iv = setInterval(() => {
+      if (window.adena || Date.now() - t0 > ms) { clearInterval(iv); resolve(window.adena || null); }
+    }, 100);
+  });
+}
+class WalletError extends Error {
+  constructor(kind, detail) { super(detail || kind); this.kind = kind; }
+}
+async function callRealm(func, args) {
+  const adena = await waitForAdena();
+  if (!adena) throw new WalletError("missing");
+  const est = await adena.AddEstablish("Hindsight");
+  if (est && est.code !== 0 && est.code !== 4001) throw new WalletError("refused", est.message);
+  const acc = await adena.GetAccount();
+  if (!acc || acc.code !== 0 || !acc.data || !acc.data.address) throw new WalletError("locked", acc && acc.message);
+  const res = await adena.DoContract({
+    messages: [{ type: "/vm.m_call", value: { caller: acc.data.address, send: "", pkg_path: pkgPath(), func, args } }],
+    memo: "",
+    networkInfo: CHAIN,
+  }, { isVisibleResult: false });
+  if (!res || res.code !== 0) throw new WalletError(/reject|cancel/i.test(res && (res.type + res.message)) ? "cancelled" : "failed", res && res.message);
+  return res.data || {};
+}
+function walletMessage(err) {
+  switch (err.kind) {
+    case "missing": return "Adena isn't in this browser. Install it from adena.app, reload this page, or use the Gno.land page link below.";
+    case "locked": return "Adena is locked or has no account. Open Adena, unlock it, then try again.";
+    case "refused": return "Adena didn't connect to this site. Try again and click Connect in the Adena window.";
+    case "cancelled": return "You cancelled in Adena. Nothing was sent.";
+    default: return "Gno.land didn't accept it: " + (err.message || "unknown error") + ". Check you have test GNOT from faucet.gno.land, then try again.";
+  }
+}
+function setStatus(node, kind, text) {
+  node.replaceChildren();
+  node.className = "msg with-ic" + (kind === "ok" ? " okc" : kind === "bad" ? " badc" : "");
+  if (kind) node.append(icon(kind === "ok" ? "i-check" : kind === "bad" ? "i-alert" : "i-lock"));
+  node.append(document.createTextNode(text));
+}
+async function withWallet(button, statusNode, busyText, func, args, doneText) {
+  if (button.getAttribute("aria-busy") === "true") return null;
+  button.setAttribute("aria-busy", "true");
+  setStatus(statusNode, "wait", busyText);
+  try {
+    const data = await callRealm(func, args);
+    setStatus(statusNode, "ok", doneText);
+    return data;
+  } catch (e) {
+    setStatus(statusNode, "bad", e instanceof WalletError ? walletMessage(e) : "Something went wrong in the wallet: " + e.message);
+    return null;
+  } finally {
+    button.removeAttribute("aria-busy");
+  }
+}
 
 function newSecret() {
   const bytes = crypto.getRandomValues(new Uint8Array(18));
@@ -184,12 +246,21 @@ function renderKeys() {
     stat.append(icon(ready ? "i-unlock" : "i-lock"), document.createTextNode(ready ? "Ready to open" : "Sealed"),
       el("span", "bleft", ready ? graceLeft(k.opensAt * 1000 + GRACE_MS - now) : "Opens " + inTime(k.opensAt * 1000 - now)));
     const actions = el("div", "bacts");
+    let openStatus = null;
     if (ready) {
-      const open = el("a", "btn", "Open it on Gno.land");
-      open.href = helpLink("Open", { text: k.text, secret: k.secret });
-      open.target = "_blank";
-      open.rel = "noopener";
-      actions.append(open);
+      const open = el("button", "btn", "Open with Adena");
+      open.type = "button";
+      open.setAttribute("aria-label", "Open " + k.topic + " with Adena");
+      openStatus = el("p", "msg with-ic bmsg");
+      openStatus.setAttribute("role", "status");
+      open.addEventListener("click", () => withWallet(open, openStatus, "Waiting for Adena. Approve the request there.",
+        "Open", [k.text, k.secret], "Opened. It's public now, and others can mark it right or wrong."));
+      const alt = el("a", "btn tertiary", "Gno.land page");
+      alt.href = helpLink("Open", { text: k.text, secret: k.secret });
+      alt.target = "_blank";
+      alt.rel = "noopener";
+      alt.setAttribute("aria-label", "Open " + k.topic + " on the Gno.land page instead");
+      actions.append(open, alt);
     }
     const dl = el("button", "btn secondary", "Download key");
     dl.type = "button";
@@ -205,6 +276,7 @@ function renderKeys() {
     });
     actions.append(dl, rm);
     li.append(whenCell, topic, stat, actions);
+    if (openStatus) li.append(openStatus);
     list.append(li);
   }
 }
@@ -353,6 +425,7 @@ async function onSeal(ev) {
   $("opensOut").textContent = fmt(when) + " (" + fmtUTC(when) + ")";
   $("sealLink").href = helpLink("Seal", { fingerprint: fp, topic, opensAt: String(opensAt) });
   $("keySaved").hidden = true;
+  setStatus($("sealStatus"), "", "");
   $("result").hidden = false;
   $("result").focus({ preventScroll: true });
   $("result").scrollIntoView({ block: "start" });
@@ -392,6 +465,13 @@ function init() {
     saveKeys(keys);
     renderKeys();
     $("loadStatus").textContent = "Key loaded: " + k.topic;
+  });
+  $("sealAdena").addEventListener("click", async () => {
+    if (!current) return;
+    const k = current;
+    const data = await withWallet($("sealAdena"), $("sealStatus"), "Waiting for Adena. Approve the request there.",
+      "Seal", [k.fingerprint, k.topic, String(k.opensAt)], "Sealed on Gno.land. It opens on its day, and your board below counts down to it.");
+    if (data) { k.sealedTx = data.hash || "sent"; saveKeys(loadKeys().map((x) => x.fingerprint === k.fingerprint ? k : x)); renderKeys(); }
   });
   $("boardLink").href = realmURL(":board");
   buildHeroBoard();

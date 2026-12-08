@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight: step-by-step guide</title>
+<meta name="description" content="How to seal, open and judge a Hindsight prediction on Gno.land, step by step.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16231D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Public+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2316231D'/%3E%3Cg transform='translate(3.6 3.6) scale(.7)' fill='%23E9B949'%3E%3Cpath d='M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 24 24"><path fill="currentColor" d="M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 20 20 4"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></g></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to the guide</a>
+<header class="top wrap">
+  <a class="mark" href="./" aria-label="Hindsight home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Hindsight</span></a>
+  <nav aria-label="Links"><a href="./">Seal a prediction</a><a href="https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:board">Called-it board</a></nav>
+</header>
+
+<main id="main" class="wrap narrow guide">
+  <h1>How to use Hindsight</h1>
+  <p class="lead">Four parts, about 10 minutes the first time. You need a computer with Chrome or Brave. Everything is free: Gno.land's testnet uses test coins, not money.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#ready">1. Get ready</a><a href="#seal">2. Seal</a><a href="#open">3. Open</a><a href="#judge">4. Judge</a><a href="#help">If something doesn't work</a>
+  </nav>
+
+  <section aria-labelledby="ready">
+    <h2 id="ready">1. Get ready (once)</h2>
+    <ol class="steps">
+      <li><h3>Install the Adena wallet</h3><p>Open <a href="https://www.adena.app">adena.app</a>, click <b>Download</b>, then <b>Add to Chrome</b> (it works in Brave too). Pin it: click the puzzle piece at the top right of your browser, then the pin next to Adena.</p></li>
+      <li><h3>Create or import a wallet</h3><p>Click the Adena icon, then <b>Create new wallet</b>. Write the 12 recovery words on paper. Never type them into a website, a chat or a screenshot.</p></li>
+      <li><h3>Switch to the Onyx testnet</h3><p>In Adena, click the network name at the top and choose <b>Onyx</b>. Hindsight lives there.</p></li>
+      <li><h3>Get free test coins</h3><p>Copy your address in Adena (it starts with <b>g1</b>). Open <a href="https://faucet.gno.land">faucet.gno.land</a>, choose Onyx, paste your address and request coins. One request covers hundreds of seals.</p></li>
+      <li><h3>Check this page can see your wallet</h3>
+        <p>This checks that your browser lets websites talk to Adena. Nothing is sent.</p>
+        <button class="btn secondary" type="button" id="checkWallet">Check my wallet</button>
+        <p class="msg with-ic" id="walletStatus" role="status"></p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="seal">
+    <h2 id="seal">2. Seal a prediction</h2>
+    <ol class="steps">
+      <li><h3>Write it</h3><p>On the <a href="./#seal">seal page</a>, fill in a public <b>topic</b> (everyone sees it), your <b>prediction</b> (secret until you open it) and the <b>day and time</b> it opens. Click <b>Seal it</b>.</p></li>
+      <li><h3>Save your key</h3><p>The board flips your words into their fingerprint. Click <b>Download my key</b> and keep the file. It's the only way to open your prediction if this browser forgets it.</p></li>
+      <li><h3>Seal it with Adena</h3><p>Click <b>Seal with Adena</b>. Adena opens: click <b>Connect</b> the first time, then <b>Approve</b>. Within seconds the page says <b>Sealed on Gno.land</b>, and the row in <b>Your departures</b> counts down to its day.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="open">
+    <h2 id="open">3. Open it on its day</h2>
+    <ol class="steps">
+      <li><h3>Come back after the opening time</h3><p>On the <a href="./">seal page</a>, your row in <b>Your departures</b> says <b>Ready to open</b>. On a different computer or browser, click <b>Load a key file</b> and pick the key you saved.</p></li>
+      <li><h3>Open with Adena</h3><p>Click <b>Open with Adena</b>, then <b>Approve</b> in Adena. Gno.land checks your words match the fingerprint exactly, then shows them to everyone. Open it within 7 days, or it counts as <b>Kept closed</b>.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="judge">
+    <h2 id="judge">4. Judge other people's calls</h2>
+    <ol class="steps">
+      <li><h3>Find an opened prediction</h3><p>Go to <a href="https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:all">every prediction</a> and click one that is opened.</p></li>
+      <li><h3>Note its number</h3><p>The prediction's address ends in <b>:p/</b> and a number, for example <b>:p/3</b>. That number is all you need.</p></li>
+      <li><h3>Mark it right or wrong here</h3>
+        <p>One vote per address, and you can't judge your own. With 3 or more votes, most votes win: <b>Called it</b> or <b>Missed</b>.</p>
+        <form class="judge" id="judgeForm" novalidate>
+          <div class="field"><label for="judgeId">Prediction number</label><input id="judgeId" name="judgeId" type="text" inputmode="numeric" autocomplete="off" placeholder="3"></div>
+          <div class="jbtns"><button class="btn" type="submit" value="right" id="judgeRight">Mark as right</button><button class="btn secondary" type="submit" value="wrong" id="judgeWrong">Mark as wrong</button></div>
+        </form>
+        <p class="msg with-ic" id="judgeStatus" role="status"></p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="help">
+    <h2 id="help">If something doesn't work</h2>
+    <dl class="defs">
+      <dt>"Adena isn't in this browser"</dt><dd>The check above can't find Adena. Make sure it's switched on at <b>chrome://extensions</b> (or <b>brave://extensions</b>), click <b>Details</b>, set <b>Site access</b> to <b>On all sites</b>, then reload this page.</dd>
+      <dt>"Adena is locked"</dt><dd>Click the Adena icon, type your password, then try again.</dd>
+      <dt>"Gno.land didn't accept it"</dt><dd>Usually no test coins, or Adena is on the wrong network. Switch Adena to Onyx and get coins from <a href="https://faucet.gno.land">faucet.gno.land</a>.</dd>
+      <dt>No wallet works at all</dt><dd>Developers can seal and open from a terminal with <b>gnokey</b>. The <a href="https://github.com/Charliewonders/hindsight/blob/main/DEPLOY.md">project docs</a> show the exact commands.</dd>
+    </dl>
+  </section>
+</main>
+<footer class="foot wrap">
+  <p>Hindsight runs on the Gno.land testnet. Not made by or affiliated with Gno.land.</p>
+  <p class="foot-link"><a id="sourceLink" href="https://github.com/Charliewonders/hindsight">Source code</a></p>
+</footer>
+<script src="guide.js?v=1"></script>
+</body>
+</html>
