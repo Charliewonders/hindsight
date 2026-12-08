@@ -80,6 +80,7 @@ main > .hero{padding-top:var(--s5)}
 .clock .hand{stroke:var(--board-ink);stroke-width:2.2;stroke-linecap:round}
 .clock .pin{fill:var(--board-ink)}
 .herofoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s6)}
+.herosub{margin:var(--s4) 0 0;color:var(--board-ink);font:400 var(--t2)/1.4 var(--text);max-width:34ch;text-wrap:balance}
 .heronote{margin:0;color:var(--board-soft);font:700 var(--t2)/1.3 var(--text);text-wrap:balance}
 .sub{margin:calc(var(--s4) * -1) 0 var(--s5)}
 /* Four screw heads hold every board to the wall: drawn by hand, not a template card */
