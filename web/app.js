@@ -93,6 +93,16 @@ function gnokeyCommand(func, args) {
     args.map((a) => "-args " + psq(a)).join(" ") +
     " -gas-fee 1000000ugnot -gas-wanted 30000000 -broadcast -chainid " + CHAIN.chainId + " -remote " + CHAIN.rpcUrl + " hindsight";
 }
+function cliToggle(statusNode, func, args, topic) {
+  const b = el("button", "btn tertiary", "Use PowerShell");
+  b.type = "button";
+  b.setAttribute("aria-label", "Use PowerShell to " + func.toLowerCase() + " " + topic);
+  b.addEventListener("click", () => {
+    statusNode.className = "msg bmsg";
+    statusNode.replaceChildren(el("span", "mtext", "No Adena needed. Copy this, paste it into PowerShell and press Enter. The guide's PowerShell section shows every step."), cliFallback(func, args));
+  });
+  return b;
+}
 function cliFallback(func, args) {
   const box = el("span", "cli");
   const cmd = gnokeyCommand(func, args);
@@ -341,7 +351,7 @@ function renderKeys() {
       openStatus = el("p", "msg with-ic bmsg");
       openStatus.setAttribute("role", "status");
       sealBtn.addEventListener("click", () => sealOnChain(k, sealBtn, openStatus));
-      actions.append(sealBtn);
+      actions.append(sealBtn, cliToggle(openStatus, "Seal", [k.fingerprint, k.topic, String(k.opensAt)], k.topic));
     }
     if (ready) {
       const open = el("button", "btn", "Open with Adena");
@@ -351,12 +361,7 @@ function renderKeys() {
       openStatus.setAttribute("role", "status");
       open.addEventListener("click", () => withWallet(open, openStatus, "Waiting for Adena. Approve the request there.",
         "Open", [k.text, k.secret], "Opened. It's public now, and others can mark it right or wrong."));
-      const alt = el("a", "btn tertiary", "Gno.land page");
-      alt.href = helpLink("Open", { text: k.text, secret: k.secret });
-      alt.target = "_blank";
-      alt.rel = "noopener";
-      alt.setAttribute("aria-label", "Open " + k.topic + " on the Gno.land page instead");
-      actions.append(open, alt);
+      actions.append(open, cliToggle(openStatus, "Open", [k.text, k.secret], k.topic));
     }
     const dl = el("button", "btn secondary", "Download key");
     dl.type = "button";
@@ -520,7 +525,6 @@ async function onSeal(ev) {
   $("fpFull").textContent = fp;
   $("topicOut").textContent = topic;
   $("opensOut").textContent = fmt(when) + " (" + fmtUTC(when) + ")";
-  $("sealLink").href = helpLink("Seal", { fingerprint: fp, topic, opensAt: String(opensAt) });
   $("keySaved").hidden = true;
   setStatus($("sealStatus"), "", "");
   $("result").hidden = false;

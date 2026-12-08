@@ -83,3 +83,14 @@ document.getElementById("judgeForm").addEventListener("submit", async (ev) => {
 for (const a of document.querySelectorAll("a[href]")) {
   if (a.host && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
 }
+
+// Copy buttons next to every command in the guide.
+document.querySelectorAll(".copybtn").forEach((btn) => {
+  btn.setAttribute("aria-label", "Copy command: " + btn.previousElementSibling.textContent);
+  btn.addEventListener("click", async () => {
+    const text = btn.previousElementSibling.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+    catch { btn.textContent = "Select and Ctrl+C"; }
+    setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+  });
+});

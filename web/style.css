@@ -125,7 +125,7 @@ h3{font:700 var(--t2)/1.3 var(--text);margin-bottom:var(--s2)}
 .bmsg .mtext{flex:1 1 0;min-width:0}
 .cli{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;margin-top:var(--s3);width:100%}
 .clinote{font-weight:400}
-.clicode{display:block;width:100%;padding:var(--s2) var(--s3);border-radius:8px;background:rgba(0,0,0,.25);color:var(--board-ink);font:400 var(--t1)/1.5 var(--text);overflow-wrap:anywhere;user-select:all}
+.clicode{display:block;width:100%;padding:var(--s2) var(--s3);border-radius:8px;background:rgba(0,0,0,.06);color:#24302A;font:400 var(--t1)/1.5 var(--text);overflow-wrap:anywhere;user-select:all}
 .board .msg.okc{color:var(--board-ok)}
 .board .msg.badc{color:var(--board-bad)}
 .bacts{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:var(--s3);padding-top:var(--s1)}
@@ -264,3 +264,22 @@ p{text-wrap:pretty}
 .judge{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s4);margin-top:var(--s4)}
 .judge .field{margin:0;flex:0 1 12rem}
 .jbtns{display:flex;flex-wrap:wrap;gap:var(--s3)}
+
+.shot{margin:var(--s3) 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:8px;outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px}
+.shot figcaption{margin-top:var(--s2);font-size:var(--t1)}
+
+.msg:has(.cli){flex-wrap:wrap;align-items:flex-start}
+.msg .mtext{flex:1 1 0;min-width:0}
+.board .clicode{background:rgba(0,0,0,.25);color:var(--board-ink)}
+.board .bmsg .mtext,.board .bmsg .clinote{color:var(--board-ink)}
+video.shot{display:block;width:100%;height:auto;border-radius:8px;background:#141C18}
+.steps li > .shot{grid-column:2}
+.cmd{display:flex;gap:var(--s2);align-items:stretch;margin:var(--s2) 0}
+.cmd code{flex:1 1 0;min-width:0;padding:var(--s2) var(--s3);border-radius:8px;background:rgba(0,0,0,.06);color:#24302A;font:400 var(--t1)/1.5 var(--text);overflow-wrap:anywhere;user-select:all}
+.cmd .copybtn{flex:0 0 auto;min-width:96px;min-height:44px}
+.fix{margin:var(--s3) 0 0;padding:var(--s3);border-radius:8px;background:rgba(0,0,0,.04);font-size:var(--t1)}
+.fix dt{font-weight:700}
+.fix dt::before{content:"If you see: "}
+.fix dd{margin:0 0 var(--s2)}
+.fix dd:last-child{margin-bottom:0}

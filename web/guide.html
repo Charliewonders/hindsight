@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hindsight: step-by-step guide</title>
 <meta name="description" content="How to seal, open and judge a Hindsight prediction on Gno.land, step by step.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rpc.onyx.testnets.gno.land; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rpc.onyx.testnets.gno.land; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#16231D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Public+Sans:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2316231D'/%3E%3Cg transform='translate(3.6 3.6) scale(.7)' fill='%23E9B949'%3E%3Cpath d='M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
@@ -38,7 +38,7 @@
   <p class="lead">Four parts, about 10 minutes the first time. You need a computer with Chrome or Brave. Everything is free: Gno.land's testnet uses test coins, not money.</p>
 
   <nav class="toc" aria-label="On this page">
-    <a href="#ready">1. Get ready</a><a href="#seal">2. Seal</a><a href="#open">3. Open</a><a href="#judge">4. Judge</a><a href="#help">If something doesn't work</a>
+    <a href="#watch">Watch it</a><a href="#ready">1. Get ready</a><a href="#seal">2. Seal</a><a href="#open">3. Open</a><a href="#judge">4. Judge</a><a href="#powershell">No Adena? Use PowerShell</a><a href="#help">If something doesn't work</a>
   </nav>
 
   <section aria-labelledby="ready">
@@ -51,16 +51,27 @@
       <li><h3>Check this page can see your wallet</h3>
         <p>This checks that your browser lets websites talk to Adena. Nothing is sent.</p>
         <button class="btn secondary" type="button" id="checkWallet">Check my wallet</button>
-        <p class="msg with-ic" id="walletStatus" role="status"></p></li>
+        <p class="msg with-ic" id="walletStatus" role="status"></p>
+        <figure class="shot"><img src="guide-img/6-check-wallet.png" alt="Step 5 of Get ready with callout 1 on the Check my wallet button" loading="lazy"><figcaption>1: Check my wallet.</figcaption></figure></li>
     </ol>
+  </section>
+
+  <section aria-labelledby="watch">
+    <h2 id="watch">Watch it first</h2>
+    <video class="shot" controls preload="metadata" width="1280" height="720" src="guide-img/hindsight-guide.mp4"><a href="guide-img/hindsight-guide.mp4">Download the guide video</a></video>
+    <p>A 30-second, silent walkthrough of sealing a prediction. Red boxes and numbers show each click.</p>
   </section>
 
   <section aria-labelledby="seal">
     <h2 id="seal">2. Seal a prediction</h2>
     <ol class="steps">
-      <li><h3>Write it</h3><p>On the <a href="./#seal">seal page</a>, fill in a public <b>topic</b> (everyone sees it), your <b>prediction</b> (secret until you open it) and the <b>day and time</b> it opens. Click <b>Seal it</b>.</p></li>
+      <li><h3>Write it</h3><p>On the <a href="./#seal">seal page</a>, fill in a public <b>topic</b> (everyone sees it), your <b>prediction</b> (secret until you open it) and the <b>day and time</b> it opens. Click <b>Seal it</b>.</p>
+        <figure class="shot"><img src="guide-img/1-home.png" alt="The Hindsight home page with callout 1 on the Seal a prediction button" loading="lazy"><figcaption>1: Seal a prediction takes you to the form.</figcaption></figure>
+        <figure class="shot"><img src="guide-img/2-write.png" alt="The seal form. Callouts 1 to 5 mark the topic, the prediction, the date, the time and the Seal it button" loading="lazy"><figcaption>1: topic. 2: prediction. 3: date. 4: time. 5: Seal it.</figcaption></figure></li>
       <li><h3>Save your key</h3><p>The board flips your words into their fingerprint. Click <b>Download my key</b> and keep the file. It's the only way to open your prediction if this browser forgets it.</p></li>
-      <li><h3>Seal it with Adena</h3><p>Click <b>Seal with Adena</b>. Adena opens: click <b>Connect</b> the first time, then <b>Approve</b>. Within seconds the page says <b>Sealed on Gno.land</b>, and the row in <b>Your departures</b> counts down to its day.</p></li>
+      <li><h3>Seal it with Adena</h3><p>Click <b>Seal with Adena</b>. Adena opens: click <b>Connect</b> the first time, then <b>Approve</b>. Within seconds the page says <b>Sealed on Gno.land</b>, and the row in <b>Your departures</b> counts down to its day.</p>
+        <figure class="shot"><img src="guide-img/3-key.png" alt="The Ready to seal panel. Callout 1 marks Download my key, callout 2 marks Seal with Adena" loading="lazy"><figcaption>1: Download my key. 2: Seal with Adena.</figcaption></figure>
+        <figure class="shot"><img src="guide-img/4-adena-error.png" alt="The Adena code 9000 message with callout 1 on the Copy PowerShell command button" loading="lazy"><figcaption>If Adena shows an error, 1: Copy PowerShell command, then follow the PowerShell section.</figcaption></figure></li>
     </ol>
   </section>
 
@@ -87,13 +98,47 @@
     </ol>
   </section>
 
+  <section aria-labelledby="powershell">
+    <h2 id="powershell">No Adena? Seal and open with PowerShell</h2>
+    <p>If Adena shows an error, or you'd rather not use a browser wallet, send the same seal or open from Windows PowerShell with <b>gnokey</b>, Gno.land's own command-line wallet. Steps 1 to 3 are needed once. Every command has a <b>Copy</b> button: click it, then right-click inside PowerShell to paste.</p>
+    <ol class="steps">
+      <li><h3>Open PowerShell</h3><p>Press the <b>Windows key</b>, type <b>PowerShell</b> and press <b>Enter</b>. A window with a blinking cursor opens. Keep it open for every step below.</p>
+        <dl class="fix"><dt>Nothing called PowerShell shows up</dt><dd>Type <b>Terminal</b> instead and open <b>Terminal</b>. It runs PowerShell too.</dd></dl></li>
+      <li><h3>Install Git and Go (once)</h3><p>gnokey is built from Gno.land's source code, which needs two free tools. Install <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">Git for Windows</a> and <a href="https://go.dev/dl/" target="_blank" rel="noopener">Go</a> with their default options, then <b>close and reopen PowerShell</b>. Check both work:</p>
+        <span class="cmd"><code>git --version; go version</code><button type="button" class="btn secondary copybtn">Copy</button></span>
+        <dl class="fix"><dt>&quot;git&quot; or &quot;go&quot; is not recognized</dt><dd>You haven't reopened PowerShell since installing, or the install didn't finish. Close every PowerShell window, open a new one and run the check again. If it still fails, run the installer again.</dd></dl></li>
+      <li><h3>Build gnokey (once)</h3><p>Run these three commands one at a time. The third takes a minute or two and prints nothing when it works.</p>
+        <span class="cmd"><code>git clone https://github.com/gnolang/gno.git "$env:USERPROFILE\tools\gno-src"</code><button type="button" class="btn secondary copybtn">Copy</button></span>
+        <span class="cmd"><code>cd "$env:USERPROFILE\tools\gno-src"</code><button type="button" class="btn secondary copybtn">Copy</button></span>
+        <span class="cmd"><code>go build -o "$env:USERPROFILE\tools\bin\gnokey.exe" ./gno.land/cmd/gnokey</code><button type="button" class="btn secondary copybtn">Copy</button></span>
+        <p>Check it:</p>
+        <span class="cmd"><code>&amp; "$env:USERPROFILE\tools\bin\gnokey.exe" --help</code><button type="button" class="btn secondary copybtn">Copy</button></span>
+        <dl class="fix"><dt>&quot;destination path already exists&quot;</dt><dd>You cloned it before. Skip the first command and carry on with the second.</dd><dt>The build stops with an error</dt><dd>Make sure you're inside the folder (the second command), then run the third again. A slow or dropped connection can interrupt the download, so try once more.</dd></dl></li>
+      <li><h3>Add a key named hindsight (once)</h3><p>This makes a new key. Choose a password when asked and remember it.</p>
+        <span class="cmd"><code>&amp; "$env:USERPROFILE\tools\bin\gnokey.exe" add hindsight</code><button type="button" class="btn secondary copybtn">Copy</button></span>
+        <p>It prints an address starting with <b>g1</b>. Copy it, open <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>, pick <b>Onyx</b>, paste the address and request test coins. To see the address again:</p>
+        <span class="cmd"><code>&amp; "$env:USERPROFILE\tools\bin\gnokey.exe" list</code><button type="button" class="btn secondary copybtn">Copy</button></span>
+        <dl class="fix"><dt>&quot;key already exists&quot;</dt><dd>You made it before. Skip this step.</dd><dt>You want to use your Adena wallet instead</dt><dd>Add <b>--recover</b> to the end of the add command. It asks for your 12 words and shows them on screen, so don't screenshot, record or share that window.</dd></dl></li>
+      <li><h3>Copy your seal command</h3><p>On the <a href="./">seal page</a>, find your row in <b>Your departures</b> and click <b>Use PowerShell</b>, then <b>Copy PowerShell command</b>. The page says <b>Copied</b>.</p>
+        <figure class="shot"><img src="guide-img/5-board-powershell.png" alt="A row in Your departures marked Not sealed yet. Callout 1 marks the Use PowerShell button, callout 2 marks Copy PowerShell command, with the command underneath" loading="lazy"><figcaption>1: Use PowerShell. 2: Copy PowerShell command.</figcaption></figure>
+        <dl class="fix"><dt>The page says copy was blocked</dt><dd>Click inside the grey command box once (it selects all of it), press <b>Ctrl+C</b>, then carry on.</dd></dl></li>
+      <li><h3>Paste it and press Enter</h3><p>Right-click inside PowerShell to paste the command, then press <b>Enter</b>. Type your gnokey password and press <b>Enter</b>. Nothing shows while you type, and that's normal. When it works, PowerShell prints <b>OK!</b> and a <b>TX HASH</b>.</p>
+        <dl class="fix"><dt>&quot;key hindsight not found&quot;</dt><dd>Do step 4 first, or change the last word of the command to the name <b>gnokey list</b> shows.</dd><dt>&quot;insufficient funds&quot;</dt><dd>Your key has no test coins yet. Get some at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a> (step 4), wait a minute and press the up arrow then Enter to run it again.</dd><dt>&quot;invalid password&quot; or &quot;decryption failed&quot;</dt><dd>The password was typed wrong. Press the up arrow, then Enter, and type it again.</dd><dt>&quot;is not recognized&quot; or the path isn't found</dt><dd>gnokey isn't built yet. Do step 3.</dd><dt>&quot;already sealed&quot;</dt><dd>This prediction is already on Gno.land. Nothing else to do.</dd></dl></li>
+      <li><h3>Check the board</h3><p>Reload the <a href="./">seal page</a>. Within a minute your row changes from <b>Not sealed yet</b> to <b>Sealed</b>. On its opening day, open it the same way with the row's <b>Use PowerShell</b> button.</p>
+        <dl class="fix"><dt>It still says Not sealed yet after two minutes</dt><dd>Look at PowerShell for an error and use the fixes above. No <b>OK!</b> means nothing was sent.</dd></dl></li>
+    </ol>
+  </section>
+
   <section aria-labelledby="help">
     <h2 id="help">If something doesn't work</h2>
     <dl class="defs">
       <dt>"Adena isn't in this browser"</dt><dd>The check above can't find Adena. Make sure it's switched on at <b>chrome://extensions</b> (or <b>brave://extensions</b>), click <b>Details</b>, set <b>Site access</b> to <b>On all sites</b>, then reload this page.</dd>
       <dt>"Adena is locked"</dt><dd>Click the Adena icon, type your password, then try again.</dd>
       <dt>"Gno.land didn't accept it"</dt><dd>Usually no test coins, or Adena is on the wrong network. Switch Adena to Onyx and get coins from <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>.</dd>
-      <dt>No wallet works at all</dt><dd>Developers can seal and open from a terminal with <b>gnokey</b>. The <a href="https://github.com/Charliewonders/hindsight/blob/main/DEPLOY.md" target="_blank" rel="noopener">project docs</a> show the exact commands.</dd>
+      <dt>"Adena hit an error inside the extension (code 9000)"</dt><dd>The error comes from inside Adena, not from Hindsight. Open <b>chrome://extensions</b> in a new tab, switch Adena off and on, reload this page and try again. If it still fails, use <a href="#powershell">PowerShell</a> instead.</dd>
+      <dt>PowerShell says gnokey "is not recognized" or the path isn't found</dt><dd>gnokey isn't where the command looks. Replace the part in double quotes at the start of the command with the full path to your <b>gnokey.exe</b>.</dd>
+      <dt>PowerShell says the key "hindsight" isn't found</dt><dd>Do <a href="#powershell">step 2 of the PowerShell section</a> first, or change the last word of the command to your own key's name (<code>gnokey list</code> shows it).</dd>
+      <dt>PowerShell says "insufficient funds"</dt><dd>Your gnokey key has no test coins. Get some at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a> for the address <code>gnokey list</code> shows.</dd>
     </dl>
   </section>
 </main>
@@ -101,6 +146,6 @@
   <p>Hindsight runs on the Gno.land testnet. Not made by or affiliated with Gno.land.</p>
   <p class="foot-link"><a id="sourceLink" href="https://github.com/Charliewonders/hindsight" target="_blank" rel="noopener">Source code</a></p>
 </footer>
-<script src="guide.js?v=3"></script>
+<script src="guide.js?v=5"></script>
 </body>
 </html>
