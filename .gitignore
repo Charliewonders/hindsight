@@ -2,3 +2,7 @@ node_modules/
 *.log
 screenshots/raw/
 .claude/
+.vercel
+
+.vercel
+.env*
