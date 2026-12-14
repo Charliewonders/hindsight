@@ -74,7 +74,7 @@ async function callRealm(func, args) {
 }
 function walletMessage(err) {
   switch (err.kind) {
-    case "missing": return "Adena isn't in this browser. Install it from adena.app, reload this page, or use the Gno.land page link below.";
+    case "missing": return "Adena isn't in this browser. Install it from adena.app and reload this page, or seal it with PowerShell instead (see the guide).";
     case "locked": return "Adena is locked or has no account. Open Adena, unlock it, then try again.";
     case "refused": return /9000/.test(err.message)
       ? "Adena hit an error inside the extension (code 9000), so nothing was sent. To fix it: open chrome://extensions in a new tab, switch Adena off and on, reload this page and try again. Or skip Adena: copy the command below and run it in PowerShell."
@@ -334,13 +334,13 @@ function renderKeys() {
     const topic = el("span", "bcell btopic", k.topic);
     const stat = el("span", "bstat" + (ready ? " ready" : ""));
     let label, sub, ic;
-    if (state === undefined) { ic = "i-hidden"; label = "Checking Gno.land"; sub = "One moment"; }
+    if (state === undefined) { ic = "i-spin"; label = "Checking Gno.land"; sub = "One moment"; }
     else if (state === "error") { ic = "i-alert"; label = "Can't reach Gno.land"; sub = "Status unknown, try again soon"; }
     else if (state === false && late) { ic = "i-alert"; label = "Never sealed"; sub = "Too late to seal this one"; }
     else if (state === false) { ic = "i-alert"; label = "Not sealed yet"; sub = "Only saved in this browser"; }
     else if (ready) { ic = "i-unlock"; label = "Ready to open"; sub = graceLeft(k.opensAt * 1000 + GRACE_MS - now); }
     else { ic = "i-lock"; label = "Sealed"; sub = "Opens " + inTime(k.opensAt * 1000 - now); }
-    stat.className = "bstat" + (ready ? " ready" : "") + (state === false || state === "error" ? " warn" : "");
+    stat.className = "bstat" + (ready ? " ready" : "") + (state === false || state === "error" ? " warn" : "") + (state === undefined ? " checking" : "");
     stat.append(icon(ic), document.createTextNode(label), el("span", "bleft", sub));
     const actions = el("div", "bacts");
     let openStatus = null;
@@ -370,10 +370,17 @@ function renderKeys() {
     const rm = el("button", "btn tertiary", "Remove");
     rm.type = "button";
     rm.setAttribute("aria-label", "Remove " + k.topic + " from this device");
-    rm.addEventListener("click", () => {
-      if (!confirm("Remove this key from this browser? You can only open the prediction with a saved key file after this.")) return;
+    rm.addEventListener("click", async () => {
+      const yes = await window.hsConfirm({
+        title: "Remove \u201c" + k.topic + "\u201d from this browser?",
+        body: "After this you can only open the prediction with its saved key file. Nothing changes on Gno.land.",
+        yes: "Remove from this browser",
+      });
+      if (!yes) return rm.focus();
       saveKeys(loadKeys().filter((x) => x.fingerprint !== k.fingerprint));
       renderKeys();
+      $("loadStatus").textContent = "Removed " + k.topic + " from this browser.";
+      $("callsTitle").focus();
     });
     actions.append(dl, rm);
     li.append(whenCell, topic, stat, actions);
@@ -382,112 +389,45 @@ function renderKeys() {
   }
 }
 
-// Split-flap tiles. Like a real Solari board, a tile clatters through a few
-// characters on its drum before it lands on the one it is heading for.
-const DRUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+// The signature moment: your words turn into their fingerprint. Each place
+// shuffles through hex digits before it settles, left to right. Under
+// reduced motion the fingerprint simply appears.
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-function tile(ch) {
-  const t = el("span", "t");
-  t.append(el("i", null, ch));
-  return t;
-}
-function setTile(t, ch) {
-  t.firstChild.textContent = ch;
-  t.classList.remove("tick");
-  void t.offsetWidth; // restart the drop
-  t.classList.add("tick");
-}
-function clatter(tiles, targets, { start = 0, stagger = 45, spins = 6, step = 60 } = {}) {
-  const timers = [];
-  if (reduceMotion()) {
-    tiles.forEach((t, i) => { t.firstChild.textContent = targets[i]; });
-    return timers;
-  }
-  tiles.forEach((t, i) => {
-    const target = targets[i];
-    if (target === " ") return;
-    const n = spins + (i % 3);
-    for (let k = 1; k <= n; k++) {
-      const ch = k === n ? target : DRUM[(Math.random() * DRUM.length) | 0];
-      timers.push(setTimeout(() => setTile(t, ch), start + i * stagger + k * step));
+const HEX = "0123456789abcdef";
+let scrambleRun = 0;
+function scrambleTo(node, from, to, { delay = 300, perChar = 14, spins = 6 } = {}) {
+  const run = ++scrambleRun;
+  node.dataset.run = run;
+  if (reduceMotion()) { node.textContent = to; return; }
+  const src = from.padEnd(to.length, " ").slice(0, Math.max(from.length, to.length));
+  const t0 = performance.now() + delay;
+  const frame = (now) => {
+    if (node.dataset.run !== String(run)) return;
+    const t = now - t0;
+    let out = "";
+    let done = true;
+    for (let i = 0; i < src.length; i++) {
+      const settle = i * perChar + spins * 30;
+      if (i >= to.length) { if (t < i * perChar) { out += src[i]; done = false; } continue; }
+      if (t >= settle) out += to[i];
+      else if (t >= i * perChar) { out += HEX[(Math.random() * 16) | 0]; done = false; }
+      else { out += src[i]; done = false; }
     }
-  });
-  return timers;
-}
-
-// The station clock in the board's corner shows the time on your device.
-// It moves once a minute, like a real one between jumps, so nothing animates.
-function tickClock() {
-  const d = new Date();
-  const m = d.getMinutes(), h = d.getHours() % 12;
-  $("handM").setAttribute("transform", "rotate(" + m * 6 + " 20 20)");
-  $("handH").setAttribute("transform", "rotate(" + (h * 30 + m / 2) + " 20 20)");
-  $("nowTime").textContent = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(d);
-  setTimeout(tickClock, 60000 - (d.getSeconds() * 1000 + d.getMilliseconds()));
-}
-
-// The hero is a full board: words wrap onto rows, and every row is padded
-// with blank tiles so the grid is complete, like a real Solari board.
-let heroCols = 0;
-function buildHeroBoard(animate = true) {
-  const h1 = $("heroTitle"), box = $("heroTiles");
-  const words = h1.textContent.toUpperCase().split(/\s+/);
-  // Measure one tile to see how many columns fit.
-  box.replaceChildren();
-  const probe = el("span", "trow probe");
-  probe.append(tile("W"), tile("W"));
-  box.append(probe);
-  const [t1, t2] = probe.children;
-  const pitch = t2.getBoundingClientRect().left - t1.getBoundingClientRect().left;
-  const cols = Math.max(4, Math.floor((box.clientWidth + (pitch - t1.offsetWidth)) / pitch));
-  heroCols = cols;
-  const lines = [];
-  let line = "";
-  for (const w of words) {
-    const next = line ? line + " " + w : w;
-    if (next.length <= cols || !line) line = next; else { lines.push(line); line = w; }
-  }
-  if (line) lines.push(line);
-  box.replaceChildren();
-  const tiles = [], targets = [];
-  for (const l of lines) {
-    const row = el("span", "trow");
-    const padded = l.padEnd(cols, " ");
-    for (const ch of padded) {
-      const t = tile(animate && !reduceMotion() ? " " : ch);
-      tiles.push(t); targets.push(ch); row.append(t);
-    }
-    box.append(row);
-  }
-  h1.classList.add("tiled");
-  if (animate) clatter(tiles, targets, { start: 250, stagger: 30 });
-}
-let heroResize;
-addEventListener("resize", () => {
-  clearTimeout(heroResize);
-  heroResize = setTimeout(() => buildHeroBoard(false), 150);
-});
-
-// The signature moment: 16 tiles show the start of your words, then clatter,
-// left to right, into the first 16 characters of the fingerprint.
-const FLAPS = 16;
-let flipTimers = [];
-function flipToFingerprint(text, fp) {
-  const box = $("flaps");
-  flipTimers.forEach(clearTimeout);
-  const letters = text.toUpperCase().replace(/[^A-Z0-9]/g, " ").padEnd(FLAPS, " ").slice(0, FLAPS);
-  const target = fp.slice(0, FLAPS).toUpperCase();
-  box.replaceChildren();
-  const cells = [];
-  for (let i = 0; i < FLAPS; i++) {
-    const c = tile(letters[i]);
-    cells.push(c);
-    box.append(c);
-  }
-  flipTimers = clatter(cells, target.split(""), { start: 600, stagger: 70, spins: 5 });
+    node.textContent = out;
+    if (!done) requestAnimationFrame(frame);
+  };
+  node.textContent = from;
+  requestAnimationFrame(frame);
 }
 
 let current = null;
+let keySaved = false;
+function setSecretShown(on) {
+  $("secretOut").type = on ? "text" : "password";
+  const b = $("secretShow");
+  b.setAttribute("aria-pressed", String(on));
+  b.querySelector("span").textContent = on ? "Hide" : "Show";
+}
 
 async function onSeal(ev) {
   ev.preventDefault();
@@ -526,11 +466,16 @@ async function onSeal(ev) {
   $("topicOut").textContent = topic;
   $("opensOut").textContent = fmt(when) + " (" + fmtUTC(when) + ")";
   $("keySaved").hidden = true;
+  keySaved = false;
   setStatus($("sealStatus"), "", "");
   $("result").hidden = false;
   $("result").focus({ preventScroll: true });
   $("result").scrollIntoView({ block: "start" });
-  flipToFingerprint(text, fp);
+  $("resultTopic").textContent = topic;
+  $("secretOut").value = secret;
+  $("secretOut").type = "password";
+  setSecretShown(false);
+  scrambleTo($("fpScramble"), text, fp, { delay: 450 });
 }
 
 function init() {
@@ -550,6 +495,7 @@ function init() {
   $("downloadKey").addEventListener("click", () => {
     if (!current) return;
     download(current);
+    keySaved = true;
     $("keySaved").hidden = false;
   });
   $("keyFile").addEventListener("change", async (e) => {
@@ -570,20 +516,41 @@ function init() {
   });
   $("sealAdena").addEventListener("click", async () => {
     if (!current) return;
+    if (!keySaved && !(await window.hsConfirm({
+      title: "Seal without saving your key?",
+      body: "Your key is the only way to open this prediction. This browser keeps a copy, but if its data is cleared you can never open it. Download the key first to be safe.",
+      yes: "Seal without saving", no: "Go back and save it", risky: true,
+    }))) { $("downloadKey").focus(); return; }
     await sealOnChain(current, $("sealAdena"), $("sealStatus"));
   });
-  $("boardLink").href = realmURL(":board");
-  buildHeroBoard();
-  tickClock();
+  $("secretShow").addEventListener("click", () => setSecretShown($("secretOut").type === "password"));
+  document.querySelectorAll(".boardlink").forEach((a) => { a.href = realmURL(":board"); });
+  document.querySelectorAll(".idea").forEach((b) => b.addEventListener("click", () => {
+    $("topic").value = b.dataset.topic;
+    showError("topic", "topicErr", "");
+    $("seal").scrollIntoView({ block: "start" });
+    $("text").focus({ preventScroll: true });
+  }));
+  $("fillExample").addEventListener("click", () => {
+    $("topic").value = "Bitcoin at the end of 2027";
+    $("text").value = "Bitcoin closes 2027 above 150,000 US dollars.";
+    $("text").dispatchEvent(new Event("input"));
+    ["topic", "text"].forEach((f) => showError(f, f + "Err", ""));
+    $("text").focus();
+  });
+  heroSample();
   renderKeys();
   refreshChain();
   setInterval(refreshChain, 60000); // countdowns and chain status, once a minute
 }
 
-// Every link to another website opens in a new tab, so nobody loses this page.
-document.addEventListener("click", (ev) => {
-  const a = ev.target.closest && ev.target.closest("a[href]");
-  if (a && a.host && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
-}, true);
+// The hero ticket is a real fingerprint of its sample words, made here with a
+// fixed sample secret, so the first screen shows exactly what sealing does.
+async function heroSample() {
+  const node = $("heroFp");
+  const words = node.textContent.trim();
+  const fp = await fingerprint(words, "sample-secret-shown-on-the-home-page");
+  scrambleTo(node, words, fp, { delay: 700, perChar: 16 });
+}
 
 init();

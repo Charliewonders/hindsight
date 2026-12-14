@@ -1,0 +1,16 @@
+/* Print: a clean paper copy. Useful for keeping a sealed prediction's details
+   or the guide next to the keyboard. Ink on paper, no chrome, links spelled out. */
+@page{margin:16mm}
+:root,:root[data-theme=dark]{--canvas:#fff;--section:#f2f2f2;--card:#fff;--ink:#000;--body:#222;--muted:#444;--accent:#000;--on-accent:#fff;--band:#fff;--on-band:#000;--band-soft:#222;--foot:#fff;--on-foot:#000;--foot-soft:#222;--foot-accent:#000;--shadow:none;color-scheme:light}
+body{background:#fff;color:#000;font-size:11pt}
+.progress,.top,.skip,.floats,.notice,dialog,.heroacts,.ideas,.bandside .btn,.under,.bacts,.formacts,.formcard,.sealintro .mini,.inputwrap button,.copybtn,#sealAdena,#downloadKey,.menubtn,.footline,.updated + *{display:none!important}
+.hero,.band,.sealsec,.foot{padding:12pt 0;background:none;margin:0}
+.heroticket,.ticket,.brow,.card{box-shadow:none;-webkit-mask:none;mask:none;border:1pt solid #000;rotate:none;break-inside:avoid}
+.heroticket{width:auto;margin:12pt 0 0}
+.v-now,.v-later{color:#000!important}
+.hero h1,.band .twovoice{font-size:28pt}
+details{background:none}
+details > *{display:block}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;font-weight:400;word-break:break-all}
+.calls,.ends,.faq{padding-top:18pt}
+h2,h3{break-after:avoid}

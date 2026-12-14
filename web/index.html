@@ -2,17 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hindsight: seal a prediction</title>
-<meta name="description" content="Seal a prediction today, open it later, and prove you called it. Your words stay in your browser until you open them.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rpc.onyx.testnets.gno.land; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hindsight: seal a prediction, prove it later</title>
+<meta name="description" content="Seal a prediction today and open it on the day you pick. Nobody can read it until then, you can't change a word, and everyone judges whether you called it. Free on the Gno.land testnet.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rpc.onyx.testnets.gno.land; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#16231D">
+<meta name="theme-color" content="#F3F4F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E22" media="(prefers-color-scheme: dark)">
+<script src="theme.js?v=10"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Public+Sans:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2316231D'/%3E%3Cg transform='translate(3.6 3.6) scale(.7)' fill='%23E9B949'%3E%3Cpath d='M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=Schibsted+Grotesk:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="print.css?v=10" media="print">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232436D6'/%3E%3Cg transform='translate(3.6 3.6) scale(.7)' fill='%23F3F4F8'%3E%3Cpath d='M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://charliewonders.github.io/hindsight/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://charliewonders.github.io/hindsight/">
+<meta property="og:title" content="Hindsight: call it now, prove it later">
+<meta property="og:description" content="Seal a prediction today. Nobody can read it until the day you pick, then everyone judges whether you called it.">
+<meta property="og:image" content="https://charliewonders.github.io/hindsight/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hindsight: Call it now. Prove it later. A sealed prediction card.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hindsight: call it now, prove it later">
+<meta name="twitter:description" content="Seal a prediction today. Nobody can read it until the day you pick.">
+<meta name="twitter:image" content="https://charliewonders.github.io/hindsight/og.png">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -23,41 +39,94 @@
     <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol>
     <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-hidden" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 20 20 4"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></g></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5 19.5v-4H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
-<a class="skip" href="#seal">Skip to the form</a>
-<header class="top wrap">
-  <a class="mark" href="./" aria-label="Hindsight home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Hindsight</span></a>
-  <nav aria-label="Links"><a href="guide.html">How it works</a><a id="boardLink" href="#" target="_blank" rel="noopener">Called-it board</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<header class="top" id="top">
+  <div class="topin wrap">
+    <a class="mark" href="./" aria-label="Hindsight home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Hindsight</span></a>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="#calls">Your calls</a>
+      <a href="guide.html">How it works</a>
+      <a href="#faq">Questions</a>
+      <a class="boardlink" href="https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:board" target="_blank" rel="noopener">Called-it board</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" type="button" id="searchOpen" aria-label="Search this site" aria-keyshortcuts="Control+K /"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="tiplabel">Search</span></button>
+      <button class="iconbtn" type="button" id="themeToggle" aria-pressed="false" aria-label="Dark mode"><svg class="ic theme-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic theme-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="btn small cta" href="#seal">Seal a prediction</a>
+      <button class="iconbtn menubtn" type="button" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
 </header>
 
-<main id="main">
-  <section class="hero wrap" aria-labelledby="heroTitle">
-    <div class="board heroboard">
-      <div class="herohead" aria-hidden="true"><span>Departures</span><span class="now"><svg class="clock" viewBox="0 0 40 40" aria-hidden="true"><circle class="face" cx="20" cy="20" r="18.5"/><g class="ticks"><line x1="20" y1="3.5" x2="20" y2="7.5" transform="rotate(0 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(30 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(60 20 20)"/><line x1="20" y1="3.5" x2="20" y2="7.5" transform="rotate(90 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(120 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(150 20 20)"/><line x1="20" y1="3.5" x2="20" y2="7.5" transform="rotate(180 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(210 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(240 20 20)"/><line x1="20" y1="3.5" x2="20" y2="7.5" transform="rotate(270 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(300 20 20)"/><line x1="20" y1="3.5" x2="20" y2="6" transform="rotate(330 20 20)"/></g><line id="handH" class="hand" x1="20" y1="21.5" x2="20" y2="11"/><line id="handM" class="hand" x1="20" y1="22.5" x2="20" y2="6.5"/><circle class="pin" cx="20" cy="20" r="1.6"/></svg><span id="nowTime"></span></span></div>
-      <h1 id="heroTitle">Call it now. Prove it later.</h1>
-      <div class="tiles" id="heroTiles" aria-hidden="true"></div>
-      <p class="herosub">Not a market. A sealed call nobody can read until the date you pick.</p>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <h1 id="heroTitle" class="twovoice"><span class="v-now">Call it now.</span> <span class="v-later">Prove it later.</span></h1>
+      <figure class="ticket heroticket" aria-labelledby="heroTicketCap">
+        <figcaption id="heroTicketCap" class="tkhead"><span>Sample</span><span class="tkstat"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Sealed</span></figcaption>
+        <p class="tktopic">Bitcoin at the end of 2027</p>
+        <p class="tkwhen">Opens <time datetime="2027-12-31T12:00">31 Dec 2027, 12:00</time></p>
+        <p class="tkfp" id="heroFp" aria-label="Fingerprint of the sealed words">Bitcoin closes 2027 above 150,000 US dollars.</p>
+        <p class="tknote">Only this fingerprint goes on Gno.land. The words stay sealed.</p>
+      </figure>
       <div class="herofoot">
-        <p class="heronote">Sealed until its day. No bets. No edits.</p>
-        <a class="btn" href="#seal">Seal a prediction</a>
+        <p class="herosub">Seal a prediction today, open it on the day you pick, and prove you saw it coming.</p>
+        <div class="heroacts">
+          <a class="btn" href="#seal">Seal a prediction</a>
+          <a class="btn secondary" href="guide.html#watch">Watch how it works</a>
+        </div>
+        <p class="heroside">Not a market and no bets. Nobody can read your call until its day, and you can't change a word.</p>
       </div>
     </div>
-    <p class="lead">Write down what you think will happen. Gno.land keeps only its fingerprint, so nobody can read it and you can't change it. On its day you open it, and everyone judges whether you called it.</p>
   </section>
 
-  <section class="wrap" aria-labelledby="boardTitle">
-    <h2 id="boardTitle">Your departures</h2>
-    <p class="sub">Kept in this browser only. Download each key so a cleared browser can't strand you.</p>
-    <div class="board">
-      <div class="brow bhead" aria-hidden="true"><span>Opens</span><span>Topic</span><span>Status</span></div>
-      <ul id="keys" class="rows" aria-label="Your sealed predictions"></ul>
-      <div id="noKeys" class="empty">
-        <div class="brow sample" aria-hidden="true"><span class="bwhen"><span class="bcell bdate">31 Dec 27</span><span class="btime">12:00</span></span><span class="bcell btopic">Bitcoin at the end of 2027</span><span class="bstat"><svg class="ic"><use href="#i-lock"/></svg>Sealed</span></div>
-        <p class="bnote">Nothing sealed yet. This sample shows where yours will wait for its day.</p>
+  <section class="band" aria-labelledby="ideasTitle">
+    <div class="wrap">
+      <div class="bandhead">
+        <h2 id="ideasTitle" class="twovoice"><span class="v-now">What will</span> <span class="v-later">you call?</span></h2>
+        <div class="bandside">
+          <p>Pick a topic to start, or write your own. The topic is public. Your actual call stays sealed.</p>
+          <a class="btn onband" href="#seal">Write my own</a>
+        </div>
       </div>
+      <ul class="ideas" aria-label="Topic ideas, each fills in the form">
+        <li><button type="button" class="idea" data-topic="Bitcoin at the end of 2027">Bitcoin at the end of 2027</button></li>
+        <li><button type="button" class="idea" data-topic="Who wins Euro 2028">Who wins Euro 2028</button></li>
+        <li><button type="button" class="idea" data-topic="The 2028 US presidential election">The 2028 US presidential election</button></li>
+        <li><button type="button" class="idea" data-topic="My exam results this summer">My exam results this summer</button></li>
+        <li><button type="button" class="idea" data-topic="Our team ships version 2 by March">Our team ships version 2 by March</button></li>
+        <li><button type="button" class="idea" data-topic="Snow in London on Christmas Day 2027">Snow in London on Christmas Day 2027</button></li>
+        <li><button type="button" class="idea" data-topic="The next big AI model release">The next big AI model release</button></li>
+        <li><button type="button" class="idea" data-topic="Who wins the next Gno.land hackathon">Who wins the next Gno.land hackathon</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="calls wrap" id="calls" aria-labelledby="callsTitle" tabindex="-1">
+    <div class="sechead">
+      <h2 id="callsTitle">Your sealed calls</h2>
+      <p>Kept in this browser only. Download each key so a cleared browser can't strand you.</p>
+    </div>
+    <ul id="keys" class="rows" aria-label="Your sealed predictions"></ul>
+    <div id="noKeys" class="empty">
+      <div class="brow sample" aria-hidden="true"><span class="bwhen"><span class="bcell bdate">31 Dec 27</span><span class="btime">12:00</span></span><span class="bcell btopic">Bitcoin at the end of 2027</span><span class="bstat"><svg class="ic"><use href="#i-lock"/></svg>Sealed</span></div>
+      <p class="bnote">Nothing sealed yet. This sample shows where yours will wait for its day.</p>
+      <a class="btn" href="#seal">Seal your first prediction</a>
     </div>
     <div class="under">
       <label class="btn tertiary" for="keyFile">Load a key file</label>
@@ -66,96 +135,192 @@
     </div>
   </section>
 
-  <section class="wrap narrow sealwrap" id="seal" aria-labelledby="sealTitle" tabindex="-1">
-    <div class="card">
-      <h2 id="sealTitle">Seal a prediction</h2>
-      <form id="sealForm" novalidate>
-        <div class="field">
-          <label for="topic">Topic, everyone sees this</label>
-          <input id="topic" name="topic" maxlength="80" required autocomplete="off" placeholder="Bitcoin price at the end of 2027" aria-describedby="topicHelp topicErr">
-          <p class="help" id="topicHelp">A short public label. Keep the actual call for the box below.</p>
-          <p class="err" id="topicErr" role="alert" hidden></p>
-        </div>
-        <div class="field">
-          <label for="text">Your prediction, secret until you open it</label>
-          <textarea id="text" name="text" maxlength="280" rows="3" required placeholder="Bitcoin closes 2027 above 150,000 US dollars." aria-describedby="textCount textErr"></textarea>
-          <p class="help" id="textCount" aria-live="polite">0 of 280 characters</p>
-          <p class="err" id="textErr" role="alert" hidden></p>
-        </div>
-        <div class="pair">
-          <div class="field">
-            <label for="date">Opens on</label>
-            <input id="date" name="date" type="date" required aria-describedby="whenHelp dateErr">
-          </div>
-          <div class="field">
-            <label for="time">At</label>
-            <input id="time" name="time" type="time" value="12:00" required aria-describedby="whenHelp">
-          </div>
-        </div>
-        <p class="help" id="whenHelp">Your local time. <span id="utcHint"></span></p>
-        <p class="err" id="dateErr" role="alert" hidden></p>
-        <button class="btn" type="submit">Seal it</button>
-      </form>
-    </div>
-
-    <div class="card result" id="result" aria-labelledby="resultTitle" hidden tabindex="-1">
-      <h2 id="resultTitle" class="with-ic"><svg class="ic okc" aria-hidden="true"><use href="#i-check"/></svg>Ready to seal</h2>
-      <div class="board strip">
-        <div class="flaps" id="flaps" aria-hidden="true"></div>
-        <p class="fpfull" id="fpFull"></p>
-        <p class="bnote">Your words, turned into their fingerprint. Change one letter and every character changes.</p>
+  <section class="sealsec" id="seal" aria-labelledby="sealTitle" tabindex="-1">
+    <div class="wrap sealgrid">
+      <div class="sealintro">
+        <h2 id="sealTitle">Seal a prediction</h2>
+        <p>Write it once. After you seal it, nobody can read it and nobody can change it, you included.</p>
+        <ol class="mini">
+          <li>Write your call and pick the day it opens.</li>
+          <li>Save your key, the only way to open it.</li>
+          <li>Seal it with your wallet. Free on the testnet.</li>
+        </ol>
       </div>
-      <ol class="steps">
-        <li>
-          <h3>Save your key</h3>
-          <p>Your key is the only way to open this prediction. This browser keeps a copy, but browsers forget. Save the file somewhere safe.</p>
-          <button class="btn secondary" type="button" id="downloadKey">Download my key</button>
-          <p class="msg okc with-ic" id="keySaved" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Key downloaded</p>
-        </li>
-        <li>
-          <h3>Seal it with your wallet</h3>
-          <p>Adena opens and asks you to approve. Only the fingerprint, topic and date are sent. It costs a fraction of a test GNOT.</p>
-          <button class="btn" type="button" id="sealAdena">Seal with Adena</button>
-          <p class="msg with-ic" id="sealStatus" role="status"></p>
-          <p class="alt">No Adena, or it won't connect? <a href="guide.html#powershell">Seal it with PowerShell instead</a>, or follow the <a href="guide.html">step-by-step guide</a>.</p>
-        </li>
-      </ol>
-      <details>
-        <summary>What gets sent</summary>
-        <dl class="facts">
-          <dt>Fingerprint</dt><dd id="fpOut" class="breakall"></dd>
-          <dt>Topic</dt><dd id="topicOut"></dd>
-          <dt>Opens</dt><dd id="opensOut"></dd>
-        </dl>
-        <p class="help">The fingerprint is SHA-256 of your secret, a colon, and your prediction. Your prediction and secret stay here.</p>
-      </details>
+      <div class="card formcard">
+        <form id="sealForm" novalidate>
+          <div class="field">
+            <label for="topic">Topic, everyone sees this</label>
+            <input id="topic" name="topic" maxlength="80" required autocomplete="off" placeholder="Bitcoin price at the end of 2027" aria-describedby="topicHelp topicErr">
+            <p class="help" id="topicHelp">A short public label. Keep the actual call for the box below.</p>
+            <p class="err" id="topicErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="text">Your prediction, secret until you open it</label>
+            <textarea id="text" name="text" maxlength="280" rows="3" required placeholder="Bitcoin closes 2027 above 150,000 US dollars." aria-describedby="textCount textErr"></textarea>
+            <p class="help" id="textCount" aria-live="polite">0 of 280 characters</p>
+            <p class="err" id="textErr" role="alert" hidden></p>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="date">Opens on</label>
+              <input id="date" name="date" type="date" required aria-describedby="whenHelp dateErr">
+            </div>
+            <div class="field">
+              <label for="time">At</label>
+              <input id="time" name="time" type="time" value="12:00" required aria-describedby="whenHelp">
+            </div>
+          </div>
+          <p class="help" id="whenHelp">Your local time. <span id="utcHint"></span></p>
+          <p class="err" id="dateErr" role="alert" hidden></p>
+          <div class="formacts">
+            <button class="btn" type="submit">Seal it</button>
+            <button class="btn tertiary" type="button" id="fillExample">Fill in an example</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="card result" id="result" aria-labelledby="resultTitle" hidden tabindex="-1">
+        <h2 id="resultTitle" class="with-ic"><svg class="ic okc" aria-hidden="true"><use href="#i-check"/></svg>Ready to seal</h2>
+        <div class="ticket fpticket">
+          <p class="tkhead"><span id="resultTopic"></span><span class="tkstat"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Fingerprint</span></p>
+          <p class="tkfp" id="fpScramble" aria-hidden="true"></p>
+          <p class="visually-hidden" id="fpFull"></p>
+          <p class="tknote">Your words, turned into their fingerprint. Change one letter and every character changes.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Save your key</h3>
+            <p>Your key is the only way to open this prediction. This browser keeps a copy, but browsers forget. Save the file somewhere safe.</p>
+            <div class="secretrow field">
+              <label for="secretOut">Your secret, part of the key</label>
+              <div class="inputwrap">
+                <input id="secretOut" type="password" readonly autocomplete="off" spellcheck="false">
+                <button class="btn secondary small" type="button" id="secretShow" aria-pressed="false" aria-controls="secretOut"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span>Show</span></button>
+                <button class="btn secondary small copybtn" type="button" data-copy="secretOut"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </div>
+            <button class="btn secondary" type="button" id="downloadKey">Download my key</button>
+            <p class="msg okc with-ic" id="keySaved" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Key downloaded</p>
+          </li>
+          <li>
+            <h3>Seal it with your wallet</h3>
+            <p>Adena opens and asks you to approve. Only the fingerprint, topic and date are sent. It costs a fraction of a test GNOT.</p>
+            <button class="btn" type="button" id="sealAdena">Seal with Adena</button>
+            <p class="msg with-ic" id="sealStatus" role="status"></p>
+            <p class="alt">No Adena, or it won't connect? <a href="guide.html#powershell">Seal it with PowerShell instead</a>, or follow the <a href="guide.html">step-by-step guide</a>.</p>
+          </li>
+        </ol>
+        <details>
+          <summary>What gets sent</summary>
+          <dl class="facts">
+            <dt>Fingerprint</dt><dd><span id="fpOut" class="breakall"></span> <button class="btn tertiary small copybtn" type="button" data-copy="fpOut"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></dd>
+            <dt>Topic</dt><dd id="topicOut"></dd>
+            <dt>Opens</dt><dd id="opensOut"></dd>
+          </dl>
+          <p class="help">The fingerprint is SHA-256 of your secret, a colon, and your prediction. Your prediction and secret stay here.</p>
+        </details>
+      </div>
     </div>
   </section>
 
-  <section class="wrap narrow prose" aria-labelledby="endsTitle">
-    <h2 id="endsTitle">How a prediction ends</h2>
-    <p>After you open it, anyone else can mark it right or wrong. With 3 or more votes, most votes win.</p>
-    <dl class="defs">
-      <dt class="okc"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Called it</dt><dd>Most people say you were right. It counts on the Called-it board.</dd>
-      <dt class="badc"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg>Missed</dt><dd>Most people say you were wrong. It stays on your record.</dd>
-      <dt><svg class="ic" aria-hidden="true"><use href="#i-hidden"/></svg>Kept closed</dt><dd>Not opened within 7 days of its date. It counts against you, so nobody can hide a miss.</dd>
+  <section class="ends wrap" aria-labelledby="endsTitle">
+    <div class="sechead">
+      <h2 id="endsTitle">How a prediction ends</h2>
+      <p>After you open it, anyone else can mark it right or wrong. With 3 or more votes, most votes win.</p>
+    </div>
+    <dl class="outcomes">
+      <div><dt><span class="v-later">Called it.</span></dt><dd><span class="with-ic okc"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Most people say you were right</span>It counts on the Called-it board.</dd></div>
+      <div><dt><span class="v-later">Missed.</span></dt><dd><span class="with-ic badc"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg>Most people say you were wrong</span>It stays on your record.</dd></div>
+      <div><dt><span class="v-later">Kept closed.</span></dt><dd><span class="with-ic"><svg class="ic" aria-hidden="true"><use href="#i-hidden"/></svg>Not opened within 7 days of its date</span>It counts against you, so nobody can hide a miss.</dd></div>
     </dl>
   </section>
 
-  <section class="wrap narrow prose" aria-labelledby="trustTitle">
-    <h2 id="trustTitle">Why you can trust it</h2>
-    <dl class="defs">
-      <dt>Nobody can peek</dt><dd>A fingerprint can't be turned back into words, and the random secret stops anyone from guessing short calls.</dd>
-      <dt>You can't edit it</dt><dd>Change one letter and the fingerprint no longer matches, so the chain refuses it.</dd>
-      <dt>Your words stay here</dt><dd>Nothing you type leaves this page until you seal or open, and then only what the chain needs.</dd>
-    </dl>
+  <section class="faq wrap" id="faq" aria-labelledby="faqTitle" tabindex="-1">
+    <div class="sechead">
+      <h2 id="faqTitle">Questions</h2>
+      <p>Still stuck? <a href="guide.html#help">See the fixes in the guide</a>.</p>
+    </div>
+    <div class="faqlist">
+      <details><summary>Does it cost anything?</summary><p>No real money. Hindsight runs on Gno.land's Onyx testnet, which uses free test coins from <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>. Sealing costs a fraction of one test coin.</p></details>
+      <details><summary>Can anyone read my prediction before I open it?</summary><p>No. Gno.land only stores its fingerprint, made from a random secret and your words. A fingerprint can't be turned back into words, and the secret stops anyone guessing short calls.</p></details>
+      <details><summary>Can I change it after sealing?</summary><p>No. Change one letter and the fingerprint no longer matches, so Gno.land refuses to open it.</p></details>
+      <details><summary>What if I lose my key?</summary><p>Your key is the only way to open it. This browser keeps a copy, but if its data is cleared and you didn't download the key file, the prediction can't be opened. Seven days after its date it counts as kept closed.</p></details>
+      <details><summary>Who decides whether I called it?</summary><p>After you open it, anyone else can mark it right or wrong. With 3 or more votes, most votes win.</p></details>
+      <details><summary>How far ahead can I seal?</summary><p>At least 10 minutes and at most 5 years ahead, in your local time.</p></details>
+      <details><summary>What do I need?</summary><p>A computer with Chrome or Brave and the free Adena wallet. No Adena? You can <a href="guide.html#powershell">seal and open it with PowerShell</a> instead.</p></details>
+      <details><summary>Where do my words go?</summary><p>Nowhere, until you open your prediction. Nothing you type leaves this page until you seal or open, and then only what Gno.land needs.</p></details>
+    </div>
   </section>
 </main>
 
-<footer class="foot wrap">
-  <p>Hindsight runs on the Gno.land testnet. Not made by or affiliated with Gno.land.</p>
-  <p class="foot-link"><a id="sourceLink" href="https://github.com/Charliewonders/hindsight" target="_blank" rel="noopener">Source code</a></p>
+<footer class="foot">
+  <div class="wrap">
+    <p class="footline" aria-hidden="true"><span class="v-now">Called it.</span> <span class="v-later">Proved it.</span></p>
+    <div class="footcols">
+      <div>
+        <a class="mark" href="./" aria-label="Hindsight home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Hindsight</span></a>
+        <p>Seal a prediction today. Open it on the day you pick.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="#seal">Seal a prediction</a>
+        <a href="#calls">Your calls</a>
+        <a href="https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:board" target="_blank" rel="noopener">Called-it board</a>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <a href="guide.html">How it works</a>
+        <a href="guide.html#powershell">Seal with PowerShell</a>
+        <a href="#faq">Questions</a>
+        <a class="utm" href="https://github.com/Charliewonders/hindsight/issues/new" target="_blank" rel="noopener">Report a problem</a>
+      </nav>
+      <div>
+        <h2>About</h2>
+        <p>Built for the Gnome Tavern hackathon on the Gno.land testnet. Not made by or affiliated with Gno.land.</p>
+        <a class="utm" href="https://github.com/Charliewonders/hindsight" target="_blank" rel="noopener">Source code</a>
+      </div>
+    </div>
+    <p class="updated">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+  </div>
 </footer>
-<script src="app.js?v=9"></script>
+
+<div class="floats" id="floats">
+  <button class="fab totop" type="button" id="toTop" hidden><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Back to top</span></button>
+  <a class="fab contact utm" href="https://github.com/Charliewonders/hindsight/issues/new" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Report a problem</span></a>
+</div>
+
+<section class="notice" id="notice" aria-label="Storage notice" hidden>
+  <p>No cookies and no tracking here. Your predictions are saved in this browser only, until you clear it.</p>
+  <button class="btn small" type="button" id="noticeOk">Got it</button>
+</section>
+
+<dialog class="dlg search" id="searchDlg" aria-labelledby="searchTitle">
+  <form method="dialog" class="dlgin" id="searchForm" role="search">
+    <h2 id="searchTitle" class="visually-hidden">Search Hindsight</h2>
+    <div class="searchrow">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <label for="searchInput" class="visually-hidden">Search this site</label>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Search, for example: lost key" aria-controls="searchResults" aria-describedby="searchCount">
+      <button class="btn tertiary small" value="close" type="submit">Close</button>
+    </div>
+    <p class="help" id="searchCount" role="status"></p>
+    <ul id="searchResults" class="results"></ul>
+  </form>
+</dialog>
+
+<dialog class="dlg confirm" id="confirmDlg" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+  <form method="dialog" class="dlgin">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmBody"></p>
+    <div class="dlgacts">
+      <button class="btn" value="yes" type="submit" id="confirmYes"></button>
+      <button class="btn secondary" value="no" type="submit" id="confirmNo">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<script src="site.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

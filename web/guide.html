@@ -5,14 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hindsight: step-by-step guide</title>
 <meta name="description" content="How to seal, open and judge a Hindsight prediction on Gno.land, step by step.">
+<link rel="canonical" href="https://charliewonders.github.io/hindsight/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://charliewonders.github.io/hindsight/guide.html">
+<meta property="og:title" content="Hindsight: step-by-step guide">
+<meta property="og:description" content="How to seal, open and judge a Hindsight prediction on Gno.land, step by step.">
+<meta property="og:image" content="https://charliewonders.github.io/hindsight/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hindsight: Call it now. Prove it later. A sealed prediction card.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hindsight: step-by-step guide">
+<meta name="twitter:description" content="How to seal, open and judge a Hindsight prediction on Gno.land, step by step.">
+<meta name="twitter:image" content="https://charliewonders.github.io/hindsight/og.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rpc.onyx.testnets.gno.land; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#16231D">
+<meta name="theme-color" content="#F3F4F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E22" media="(prefers-color-scheme: dark)">
+<script src="theme.js?v=10"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Public+Sans:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2316231D'/%3E%3Cg transform='translate(3.6 3.6) scale(.7)' fill='%23E9B949'%3E%3Cpath d='M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=Schibsted+Grotesk:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="print.css?v=10" media="print">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232436D6'/%3E%3Cg transform='translate(3.6 3.6) scale(.7)' fill='%23F3F4F8'%3E%3Cpath d='M5.5 3h3A2.5 2.5 0 0 1 11 5.5V11H3V5.5A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5V11h-8V5.5A2.5 2.5 0 0 1 15.5 3ZM3 12.5h18v6A2.5 2.5 0 0 1 18.5 21h-3a2.5 2.5 0 0 1-2.5-2.5V16h-2v2.5A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5Z'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -23,18 +39,42 @@
     <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol>
     <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-hidden" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 20 20 4"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></g></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5 19.5v-4H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
-<a class="skip" href="#main">Skip to the guide</a>
-<header class="top wrap">
-  <a class="mark" href="./" aria-label="Hindsight home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Hindsight</span></a>
-  <nav aria-label="Links"><a href="./">Seal a prediction</a><a href="https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:board" target="_blank" rel="noopener">Called-it board</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<header class="top" id="top">
+  <div class="topin wrap">
+    <a class="mark" href="./" aria-label="Hindsight home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Hindsight</span></a>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="./#calls">Your calls</a>
+      <a href="guide.html">How it works</a>
+      <a href="./#faq">Questions</a>
+      <a class="boardlink" href="https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:board" target="_blank" rel="noopener">Called-it board</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" type="button" id="searchOpen" aria-label="Search this site" aria-keyshortcuts="Control+K /"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="tiplabel">Search</span></button>
+      <button class="iconbtn" type="button" id="themeToggle" aria-pressed="false" aria-label="Dark mode"><svg class="ic theme-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic theme-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="btn small cta" href="./#seal">Seal a prediction</a>
+      <button class="iconbtn menubtn" type="button" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
 </header>
 
-<main id="main" class="wrap narrow guide">
-  <h1>How to use Hindsight</h1>
+<main id="main" class="wrap guide" tabindex="-1">
+  <h1 class="twovoice"><span class="v-now">How it</span> <span class="v-later">works.</span></h1>
   <p class="lead">Four parts, about 10 minutes the first time. You need a computer with Chrome or Brave. Everything is free: Gno.land's testnet uses test coins, not money.</p>
 
   <nav class="toc" aria-label="On this page">
@@ -68,8 +108,8 @@
       <li><h3>Write it</h3><p>On the <a href="./#seal">seal page</a>, fill in a public <b>topic</b> (everyone sees it), your <b>prediction</b> (secret until you open it) and the <b>day and time</b> it opens. Click <b>Seal it</b>.</p>
         <figure class="shot"><img src="guide-img/1-home.png" alt="The Hindsight home page with callout 1 on the Seal a prediction button" loading="lazy"><figcaption>1: Seal a prediction takes you to the form.</figcaption></figure>
         <figure class="shot"><img src="guide-img/2-write.png" alt="The seal form. Callouts 1 to 5 mark the topic, the prediction, the date, the time and the Seal it button" loading="lazy"><figcaption>1: topic. 2: prediction. 3: date. 4: time. 5: Seal it.</figcaption></figure></li>
-      <li><h3>Save your key</h3><p>The board flips your words into their fingerprint. Click <b>Download my key</b> and keep the file. It's the only way to open your prediction if this browser forgets it.</p></li>
-      <li><h3>Seal it with Adena</h3><p>Click <b>Seal with Adena</b>. Adena opens: click <b>Connect</b> the first time, then <b>Approve</b>. Within seconds the page says <b>Sealed on Gno.land</b>, and the row in <b>Your departures</b> counts down to its day.</p>
+      <li><h3>Save your key</h3><p>The page turns your words into their fingerprint. Click <b>Download my key</b> and keep the file. It's the only way to open your prediction if this browser forgets it.</p></li>
+      <li><h3>Seal it with Adena</h3><p>Click <b>Seal with Adena</b>. Adena opens: click <b>Connect</b> the first time, then <b>Approve</b>. Within seconds the page says <b>Sealed on Gno.land</b>, and the row in <b>Your sealed calls</b> counts down to its day.</p>
         <figure class="shot"><img src="guide-img/3-key.png" alt="The Ready to seal panel. Callout 1 marks Download my key, callout 2 marks Seal with Adena" loading="lazy"><figcaption>1: Download my key. 2: Seal with Adena.</figcaption></figure>
         <figure class="shot"><img src="guide-img/4-adena-error.png" alt="The Adena code 9000 message with callout 1 on the Copy PowerShell command button" loading="lazy"><figcaption>If Adena shows an error, 1: Copy PowerShell command, then follow the PowerShell section.</figcaption></figure></li>
     </ol>
@@ -78,7 +118,7 @@
   <section aria-labelledby="open">
     <h2 id="open">3. Open it on its day</h2>
     <ol class="steps">
-      <li><h3>Come back after the opening time</h3><p>On the <a href="./">seal page</a>, your row in <b>Your departures</b> says <b>Ready to open</b>. On a different computer or browser, click <b>Load a key file</b> and pick the key you saved.</p></li>
+      <li><h3>Come back after the opening time</h3><p>On the <a href="./">seal page</a>, your row in <b>Your sealed calls</b> says <b>Ready to open</b>. On a different computer or browser, click <b>Load a key file</b> and pick the key you saved.</p></li>
       <li><h3>Open with Adena</h3><p>Click <b>Open with Adena</b>, then <b>Approve</b> in Adena. Gno.land checks your words match the fingerprint exactly, then shows them to everyone. Open it within 7 days, or it counts as <b>Kept closed</b>.</p></li>
     </ol>
   </section>
@@ -119,8 +159,8 @@
         <p>It prints an address starting with <b>g1</b>. Copy it, open <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>, pick <b>Onyx</b>, paste the address and request test coins. To see the address again:</p>
         <span class="cmd"><code>&amp; "$env:USERPROFILE\tools\bin\gnokey.exe" list</code><button type="button" class="btn secondary copybtn">Copy</button></span>
         <dl class="fix"><dt>&quot;key already exists&quot;</dt><dd>You made it before. Skip this step.</dd><dt>You want to use your Adena wallet instead</dt><dd>Add <b>--recover</b> to the end of the add command. It asks for your 12 words and shows them on screen, so don't screenshot, record or share that window.</dd></dl></li>
-      <li><h3>Copy your seal command</h3><p>On the <a href="./">seal page</a>, find your row in <b>Your departures</b> and click <b>Use PowerShell</b>, then <b>Copy PowerShell command</b>. The page says <b>Copied</b>.</p>
-        <figure class="shot"><img src="guide-img/5-board-powershell.png" alt="A row in Your departures marked Not sealed yet. Callout 1 marks the Use PowerShell button, callout 2 marks Copy PowerShell command, with the command underneath" loading="lazy"><figcaption>1: Use PowerShell. 2: Copy PowerShell command.</figcaption></figure>
+      <li><h3>Copy your seal command</h3><p>On the <a href="./">seal page</a>, find your row in <b>Your sealed calls</b> and click <b>Use PowerShell</b>, then <b>Copy PowerShell command</b>. The page says <b>Copied</b>.</p>
+        <figure class="shot"><img src="guide-img/5-board-powershell.png" alt="A row in Your sealed calls marked Not sealed yet. Callout 1 marks the Use PowerShell button, callout 2 marks Copy PowerShell command, with the command underneath" loading="lazy"><figcaption>1: Use PowerShell. 2: Copy PowerShell command.</figcaption></figure>
         <dl class="fix"><dt>The page says copy was blocked</dt><dd>Click inside the grey command box once (it selects all of it), press <b>Ctrl+C</b>, then carry on.</dd></dl></li>
       <li><h3>Paste it and press Enter</h3><p>Right-click inside PowerShell to paste the command, then press <b>Enter</b>. Type your gnokey password and press <b>Enter</b>. Nothing shows while you type, and that's normal. When it works, PowerShell prints <b>OK!</b> and a <b>TX HASH</b>.</p>
         <dl class="fix"><dt>&quot;key hindsight not found&quot;</dt><dd>Do step 4 first, or change the last word of the command to the name <b>gnokey list</b> shows.</dd><dt>&quot;insufficient funds&quot;</dt><dd>Your key has no test coins yet. Get some at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a> (step 4), wait a minute and press the up arrow then Enter to run it again.</dd><dt>&quot;invalid password&quot; or &quot;decryption failed&quot;</dt><dd>The password was typed wrong. Press the up arrow, then Enter, and type it again.</dd><dt>&quot;is not recognized&quot; or the path isn't found</dt><dd>gnokey isn't built yet. Do step 3.</dd><dt>&quot;already sealed&quot;</dt><dd>This prediction is already on Gno.land. Nothing else to do.</dd></dl></li>
@@ -142,10 +182,72 @@
     </dl>
   </section>
 </main>
-<footer class="foot wrap">
-  <p>Hindsight runs on the Gno.land testnet. Not made by or affiliated with Gno.land.</p>
-  <p class="foot-link"><a id="sourceLink" href="https://github.com/Charliewonders/hindsight" target="_blank" rel="noopener">Source code</a></p>
+<footer class="foot">
+  <div class="wrap">
+    <p class="footline" aria-hidden="true"><span class="v-now">Called it.</span> <span class="v-later">Proved it.</span></p>
+    <div class="footcols">
+      <div>
+        <a class="mark" href="./" aria-label="Hindsight home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Hindsight</span></a>
+        <p>Seal a prediction today. Open it on the day you pick.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="./#seal">Seal a prediction</a>
+        <a href="./#calls">Your calls</a>
+        <a href="https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:board" target="_blank" rel="noopener">Called-it board</a>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <a href="guide.html">How it works</a>
+        <a href="guide.html#powershell">Seal with PowerShell</a>
+        <a href="./#faq">Questions</a>
+        <a class="utm" href="https://github.com/Charliewonders/hindsight/issues/new" target="_blank" rel="noopener">Report a problem</a>
+      </nav>
+      <div>
+        <h2>About</h2>
+        <p>Built for the Gnome Tavern hackathon on the Gno.land testnet. Not made by or affiliated with Gno.land.</p>
+        <a class="utm" href="https://github.com/Charliewonders/hindsight" target="_blank" rel="noopener">Source code</a>
+      </div>
+    </div>
+    <p class="updated">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+  </div>
 </footer>
-<script src="guide.js?v=5"></script>
+
+<div class="floats" id="floats">
+  <button class="fab totop" type="button" id="toTop" hidden><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Back to top</span></button>
+  <a class="fab contact utm" href="https://github.com/Charliewonders/hindsight/issues/new" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Report a problem</span></a>
+</div>
+
+<section class="notice" id="notice" aria-label="Storage notice" hidden>
+  <p>No cookies and no tracking here. Your predictions are saved in this browser only, until you clear it.</p>
+  <button class="btn small" type="button" id="noticeOk">Got it</button>
+</section>
+
+<dialog class="dlg search" id="searchDlg" aria-labelledby="searchTitle">
+  <form method="dialog" class="dlgin" id="searchForm" role="search">
+    <h2 id="searchTitle" class="visually-hidden">Search Hindsight</h2>
+    <div class="searchrow">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <label for="searchInput" class="visually-hidden">Search this site</label>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Search, for example: lost key" aria-controls="searchResults" aria-describedby="searchCount">
+      <button class="btn tertiary small" value="close" type="submit">Close</button>
+    </div>
+    <p class="help" id="searchCount" role="status"></p>
+    <ul id="searchResults" class="results"></ul>
+  </form>
+</dialog>
+
+<dialog class="dlg confirm" id="confirmDlg" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+  <form method="dialog" class="dlgin">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmBody"></p>
+    <div class="dlgacts">
+      <button class="btn" value="yes" type="submit" id="confirmYes"></button>
+      <button class="btn secondary" value="no" type="submit" id="confirmNo">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<script src="site.js?v=10"></script>
+<script src="guide.js?v=6"></script>
 </body>
 </html>
