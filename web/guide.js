@@ -4,7 +4,7 @@ async function connectAdena(adena) {
   // Ask for Onyx by name first, then the active network. Some Adena installs
   // answer 9000 to one form and not the other; an existing connection is fine.
   let est = null;
-  for (const args of [["Hindsight", ["onyx-1"]], ["Hindsight"]]) {
+  for (const args of [["Hindsight", [HS.chainId]], ["Hindsight"]]) {
     try { est = await adena.AddEstablish(...args); } catch (e) { est = { code: 9000, message: e.message }; }
     if (est && (est.code === 0 || est.code === 4001)) return est;
   }
@@ -37,20 +37,20 @@ document.getElementById("checkWallet").addEventListener("click", async () => {
     const est = await connectAdena(adena);
     const acc = await adena.GetAccount();
     if (!acc || acc.code !== 0) {
-      if (est && est.code !== 0 && est.code !== 4001) return say("bad", "Adena is here but refused to connect (code " + est.code + "). In Adena open Settings, Change Network, turn on Testnet Mode, pick Onyx, then check again.");
+      if (est && est.code !== 0 && est.code !== 4001) return say("bad", "Adena is here but refused to connect (code " + est.code + "). " + HS.switchHint + ", then check again.");
       return say("bad", "Adena is here but locked, or has no account (code " + (acc && acc.code) + "). Unlock it and check again.");
     }
     const chain = acc.data.chainId || "unknown";
-    if (chain !== "onyx-1") return say("bad", "Connected as " + acc.data.address.slice(0, 8) + "…, but Adena is on " + chain + ". Switch it to Onyx. Hindsight will also ask to switch when you seal.");
-    say("ok", "All set. Connected as " + acc.data.address.slice(0, 8) + "… on Onyx.");
+    if (chain !== HS.chainId) return say("bad", "Connected as " + acc.data.address.slice(0, 8) + "…, but Adena is on " + chain + ". Switch it to " + HS.name + ". Hindsight will also ask to switch when you seal.");
+    say("ok", "All set. Connected as " + acc.data.address.slice(0, 8) + "… on " + HS.name + ".");
   } catch (e) {
     say("bad", "Adena answered with an error: " + e.message);
   }
 });
 
 // Judge from this page, signed with Adena.
-const PKG = "gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight";
-const CHAIN = { chainId: "onyx-1", rpcUrl: "https://rpc.onyx.testnets.gno.land:443" };
+const PKG = HS.pkg;
+const CHAIN = HS.chain;
 function judgeSay(kind, text) {
   const n = document.getElementById("judgeStatus");
   n.className = "msg with-ic " + (kind === "ok" ? "okc" : kind === "bad" ? "badc" : "");

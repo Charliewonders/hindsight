@@ -114,7 +114,7 @@
     ["Judge other people's calls", "Mark right or wrong, prediction number", "guide.html#judge"],
     ["Seal with PowerShell", "No Adena, gnokey, command line, copy command", "guide.html#powershell"],
     ["If something doesn't work", "Errors, code 9000, insufficient funds, fixes", "guide.html#help"],
-    ["Called-it board", "Everyone's sealed and opened predictions on Gno.land", "https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight:board"],
+    ["Called-it board", "Everyone's sealed and opened predictions on Gno.land", (window.HS ? HS.gnoweb + HS.realm : "https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight") + ":board"],
     ["Report a problem", "Contact, bug, GitHub issue", "https://github.com/Charliewonders/hindsight/issues/new"],
   ];
   const sdlg = $("searchDlg"), sin = $("searchInput"), list = $("searchResults"), count = $("searchCount");

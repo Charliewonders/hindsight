@@ -24,6 +24,30 @@ Cost: free. You pay testnet coins from the faucet, not money. The deploy locks a
 
 If the page says the package is unknown after a minute, look it up at `https://gpas.latest.testnets.gno.land` by its exact path to see why.
 
+## Deploy to Gno.land mainnet (required for judging)
+
+Since 11 December every Gnome Tavern build must also be on mainnet (`gnoland-1`) by 18 December, 01:00 UTC. Use the **same Adena account** that deployed on the testnet: free mainnet GNOT is only sent to that address.
+
+**Cost:** real GNOT. Gas is under 0.1 GNOT. The storage deposit is about 3 to 5 GNOT and stays locked while the realm exists. Have at least 6 GNOT before you start.
+
+**Safety:** your recovery phrase was shown on screen once before. Anyone who saw it could move GNOT out of this account. Deploy soon after the GNOT arrives, and keep only what the deploy needs in this account.
+
+1. Check your mainnet balance: in Adena, switch the network to **Gno.land mainnet**. Your balance is on the main screen. It is 0 until the organisers' GNOT arrives (16 Dec, 13:00 UTC, only for builds submitted on DoraHacks before 16 Dec, 01:00 UTC).
+2. Open [play.gno.land](https://play.gno.land). Create `gnomod.toml`, `hindsight.gno` and `render.gno` with the contents of the same files in `realm/`, exactly as in the testnet steps above.
+3. Click **Deploy**. Set the package path to `gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight`. Mainnet paths are permanent, so check it twice.
+4. Choose **Mainnet** as the network, click **Deploy**, then check the fee in the Adena pop-up and approve.
+5. Wait about 10 seconds, then open https://gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight. You should see the Hindsight home page with **0 sealed**.
+6. On DoraHacks, go to My BUIDLs, your build, Edit, Details. Add these two lines at the very top, then save:
+
+```
+Mainnet deployment link: https://gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight
+Mainnet realm or package path: gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight
+```
+
+7. Tell Claude it is live. Claude sets `DEFAULT_NET` in `web/net.js` to `"mainnet"`, so the website seals and judges on mainnet, and republishes it. Until then, any page opens on mainnet by adding `?net=mainnet` to its address.
+
+If you use gnokey instead of the Playground, `scripts/deploy-mainnet.ps1` checks your balance, asks you to type DEPLOY, and caps the deposit at 8 GNOT.
+
 ## Or deploy with gnokey (terminal)
 
 Onyx rejects transactions from gnokey older than v1.7.1 ("non-canonical encoding"). Build gnokey from current `master`. `gnokey add --recover` shows the recovery phrase on screen as you type it, so never screenshot that window. `scripts/deploy-onyx.ps1` runs the whole deploy on Windows.

@@ -6,8 +6,8 @@
 // Set REALM to the deployed path, for example "/r/g1abc.../hindsight".
 // For local testing: ?gnoweb=http://127.0.0.1:8888&realm=/r/charliewonders/hindsight
 const DEFAULTS = {
-  gnoweb: "https://onyx.testnets.gno.land",
-  realm: "/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight",
+  gnoweb: HS.gnoweb,
+  realm: HS.realm,
 };
 const STORE = "hindsight:keys";
 const MIN_LEAD_MS = 10 * 60 * 1000;
@@ -32,7 +32,7 @@ const helpLink = (fn, args) => {
 };
 
 // Adena wallet: sign straight from this page (docs.adena.app, DoContract).
-const CHAIN = { chainId: "onyx-1", rpcUrl: "https://rpc.onyx.testnets.gno.land:443" };
+const CHAIN = HS.chain;
 const pkgPath = () => "gno.land" + config.realm;
 function waitForAdena(ms = 2000) {
   return new Promise((resolve) => {
@@ -50,7 +50,7 @@ async function connectAdena(adena) {
   // Ask for Onyx by name first, then the active network. Some Adena installs
   // answer 9000 to one form and not the other; an existing connection is fine.
   let est = null;
-  for (const args of [["Hindsight", ["onyx-1"]], ["Hindsight"]]) {
+  for (const args of [["Hindsight", [HS.chainId]], ["Hindsight"]]) {
     try { est = await adena.AddEstablish(...args); } catch (e) { est = { code: 9000, message: e.message }; }
     if (est && (est.code === 0 || est.code === 4001)) return est;
   }
@@ -78,7 +78,7 @@ function walletMessage(err) {
     case "locked": return "Adena is locked or has no account. Open Adena, unlock it, then try again.";
     case "refused": return /9000/.test(err.message)
       ? "Adena hit an error inside the extension (code 9000), so nothing was sent. To fix it: open chrome://extensions in a new tab, switch Adena off and on, reload this page and try again. Or skip Adena: copy the command below and run it in PowerShell."
-      : "Adena didn't connect (" + err.message + "). In Adena open Settings, Change Network, turn on Testnet Mode and pick Onyx, then try again. Or copy the command below and run it in PowerShell.";
+      : "Adena didn't connect (" + err.message + "). " + HS.switchHint + ", then try again. Or copy the command below and run it in PowerShell.";
     case "cancelled": return "You cancelled in Adena. Nothing was sent.";
     default: return /1001/.test(err.message || "")
       ? "Adena already has a request waiting. Open Adena, approve or reject it, then try again."
@@ -144,7 +144,7 @@ async function withWallet(button, statusNode, busyText, func, args, doneText) {
 
 // What Gno.land actually holds. The board shows a row as sealed only when the
 // chain says so, never just because the key is saved in this browser.
-const RPC = "https://rpc.onyx.testnets.gno.land";
+const RPC = HS.rpc;
 const onChain = new Map(); // fingerprint -> true | false | "error"
 async function qeval(expr) {
   const data = btoa(pkgPath() + "." + expr);
