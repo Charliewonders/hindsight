@@ -1,9 +1,9 @@
 // Which Gno.land network this site talks to, kept in one place.
-// After the realm is live on mainnet, change DEFAULT_NET to "mainnet".
+// The realm is live on Gno.land mainnet (approved Dec 2026).
 // Any page also accepts ?net=testnet or ?net=mainnet to pick one.
 "use strict";
 (() => {
-  const DEFAULT_NET = "testnet";
+  const DEFAULT_NET = "mainnet";
   const REALM = "/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight";
   const NETS = {
     testnet: { name: "Onyx", chainId: "onyx-1", rpc: "https://rpc.onyx.testnets.gno.land", gnoweb: "https://onyx.testnets.gno.land" },

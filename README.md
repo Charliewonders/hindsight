@@ -4,7 +4,8 @@
 
 Hindsight is a Gno.land realm for sealed predictions. You write what you think will happen, and only a fingerprint of it goes on the chain. Nobody can read it, and you can't change it. When the day comes, you open it, the realm checks it word for word, and other people judge whether you called it. A public board ranks the best forecasters, and it also counts the predictions people never dared to open.
 
-- **Live realm (Gno.land testnet):** `https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight`
+- **Live realm (Gno.land mainnet):** `https://gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight`
+- **Also on the Onyx testnet:** `https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight` (add `?net=testnet` to the seal maker's address to use it)
 - **Seal maker:** `https://charliewonders.github.io/hindsight/`
 - **Built for:** Gnome Tavern Hackathon, December 2026
 

@@ -7,6 +7,7 @@ Submitting is yours to do: on [the hackathon page](https://dorahacks.io/hackatho
 ## Checklist (all required by the rules)
 
 - [x] Realm live on the Gno.land testnet (deployed 7 Dec 2026, tx LDFDBB/FeC9VW2AWisFtAm6F1wr1z4hhtoWrfZGRMEw=)
+- [x] Realm live on Gno.land mainnet (deployed at block 2293584, approved by the Gno.land team)
 - [x] Public GitHub repo with this README
 - [ ] Demo video uploaded (YouTube unlisted or public), link below
 - [x] Name does not start with "Gno" (Hindsight is fine)
@@ -18,7 +19,7 @@ Submitting is yours to do: on [the hackathon page](https://dorahacks.io/hackatho
 
 **One-line description:** Seal a prediction today, open it later, and prove you called it, on Gno.land.
 
-**Deployment link:** `https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight`
+**Deployment link:** `https://gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight` (mainnet; testnet copy at `https://onyx.testnets.gno.land/r/g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym/hindsight`)
 
 **Seal maker:** `https://charliewonders.github.io/hindsight/`
 

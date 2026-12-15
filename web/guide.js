@@ -1,7 +1,7 @@
 // Guide page: checks whether this browser lets pages reach the Adena wallet.
 "use strict";
 async function connectAdena(adena) {
-  // Ask for Onyx by name first, then the active network. Some Adena installs
+  // Ask for the chosen network by name first, then the active network. Some Adena installs
   // answer 9000 to one form and not the other; an existing connection is fine.
   let est = null;
   for (const args of [["Hindsight", [HS.chainId]], ["Hindsight"]]) {

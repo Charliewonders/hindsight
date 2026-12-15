@@ -75,7 +75,7 @@
 
 <main id="main" class="wrap guide" tabindex="-1">
   <h1 class="twovoice"><span class="v-now">How it</span> <span class="v-later">works.</span></h1>
-  <p class="lead">Four parts, about 10 minutes the first time. You need a computer with Chrome or Brave. Everything is free: Gno.land's testnet uses test coins, not money.</p>
+  <p class="lead">Four parts, about 10 minutes the first time. You need a computer with Chrome or Brave. Hindsight runs on Gno.land mainnet, so each action costs a small fee in GNOT. To practise for free, add <code>?net=testnet</code> to any page's address.</p>
 
   <nav class="toc" aria-label="On this page">
     <a href="#watch">Watch it</a><a href="#ready">1. Get ready</a><a href="#seal">2. Seal</a><a href="#open">3. Open</a><a href="#judge">4. Judge</a><a href="#powershell">No Adena? Use PowerShell</a><a href="#help">If something doesn't work</a>
@@ -86,8 +86,8 @@
     <ol class="steps">
       <li><h3>Install the Adena wallet</h3><p>Open <a href="https://www.adena.app" target="_blank" rel="noopener">adena.app</a>, click <b>Download</b>, then <b>Add to Chrome</b> (it works in Brave too). Pin it: click the puzzle piece at the top right of your browser, then the pin next to Adena.</p></li>
       <li><h3>Create or import a wallet</h3><p>Click the Adena icon, then <b>Create new wallet</b>. Write the 12 recovery words on paper. Never type them into a website, a chat or a screenshot.</p></li>
-      <li><h3>Switch to the Onyx testnet</h3><p>In Adena, click the network name at the top and choose <b>Onyx</b>. Hindsight lives there.</p></li>
-      <li><h3>Get free test coins</h3><p>Copy your address in Adena (it starts with <b>g1</b>). Open <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>, choose Onyx, paste your address and request coins. One request covers hundreds of seals.</p></li>
+      <li><h3>Use Gno.land mainnet</h3><p>In Adena, click the network name at the top and choose <b>Gno.land</b> (mainnet). Hindsight lives there.</p></li>
+      <li><h3>Add a little GNOT</h3><p>Copy your address in Adena (it starts with <b>g1</b>). Buy GNOT on an exchange that lists it, such as HTX, and withdraw it to that address on the Gno.land network. One GNOT covers many seals. Practising on the testnet instead? Get free coins at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>.</p></li>
       <li><h3>Check this page can see your wallet</h3>
         <p>This checks that your browser lets websites talk to Adena. Nothing is sent.</p>
         <button class="btn secondary" type="button" id="checkWallet">Check my wallet</button>
@@ -156,14 +156,14 @@
         <dl class="fix"><dt>&quot;destination path already exists&quot;</dt><dd>You cloned it before. Skip the first command and carry on with the second.</dd><dt>The build stops with an error</dt><dd>Make sure you're inside the folder (the second command), then run the third again. A slow or dropped connection can interrupt the download, so try once more.</dd></dl></li>
       <li><h3>Add a key named hindsight (once)</h3><p>This makes a new key. Choose a password when asked and remember it.</p>
         <span class="cmd"><code>&amp; "$env:USERPROFILE\tools\bin\gnokey.exe" add hindsight</code><button type="button" class="btn secondary copybtn">Copy</button></span>
-        <p>It prints an address starting with <b>g1</b>. Copy it, open <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>, pick <b>Onyx</b>, paste the address and request test coins. To see the address again:</p>
+        <p>It prints an address starting with <b>g1</b>. Copy it, and send a little GNOT to it from Adena or an exchange. To see the address again:</p>
         <span class="cmd"><code>&amp; "$env:USERPROFILE\tools\bin\gnokey.exe" list</code><button type="button" class="btn secondary copybtn">Copy</button></span>
         <dl class="fix"><dt>&quot;key already exists&quot;</dt><dd>You made it before. Skip this step.</dd><dt>You want to use your Adena wallet instead</dt><dd>Add <b>--recover</b> to the end of the add command. It asks for your 12 words and shows them on screen, so don't screenshot, record or share that window.</dd></dl></li>
       <li><h3>Copy your seal command</h3><p>On the <a href="./">seal page</a>, find your row in <b>Your sealed calls</b> and click <b>Use PowerShell</b>, then <b>Copy PowerShell command</b>. The page says <b>Copied</b>.</p>
         <figure class="shot"><img src="guide-img/5-board-powershell.png" alt="A row in Your sealed calls marked Not sealed yet. Callout 1 marks the Use PowerShell button, callout 2 marks Copy PowerShell command, with the command underneath" loading="lazy"><figcaption>1: Use PowerShell. 2: Copy PowerShell command.</figcaption></figure>
         <dl class="fix"><dt>The page says copy was blocked</dt><dd>Click inside the grey command box once (it selects all of it), press <b>Ctrl+C</b>, then carry on.</dd></dl></li>
       <li><h3>Paste it and press Enter</h3><p>Right-click inside PowerShell to paste the command, then press <b>Enter</b>. Type your gnokey password and press <b>Enter</b>. Nothing shows while you type, and that's normal. When it works, PowerShell prints <b>OK!</b> and a <b>TX HASH</b>.</p>
-        <dl class="fix"><dt>&quot;key hindsight not found&quot;</dt><dd>Do step 4 first, or change the last word of the command to the name <b>gnokey list</b> shows.</dd><dt>&quot;insufficient funds&quot;</dt><dd>Your key has no test coins yet. Get some at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a> (step 4), wait a minute and press the up arrow then Enter to run it again.</dd><dt>&quot;invalid password&quot; or &quot;decryption failed&quot;</dt><dd>The password was typed wrong. Press the up arrow, then Enter, and type it again.</dd><dt>&quot;is not recognized&quot; or the path isn't found</dt><dd>gnokey isn't built yet. Do step 3.</dd><dt>&quot;already sealed&quot;</dt><dd>This prediction is already on Gno.land. Nothing else to do.</dd></dl></li>
+        <dl class="fix"><dt>&quot;key hindsight not found&quot;</dt><dd>Do step 4 first, or change the last word of the command to the name <b>gnokey list</b> shows.</dd><dt>&quot;insufficient funds&quot;</dt><dd>Your key has no GNOT yet. Send some to it (step 4), wait a minute and press the up arrow then Enter to run it again.</dd><dt>&quot;invalid password&quot; or &quot;decryption failed&quot;</dt><dd>The password was typed wrong. Press the up arrow, then Enter, and type it again.</dd><dt>&quot;is not recognized&quot; or the path isn't found</dt><dd>gnokey isn't built yet. Do step 3.</dd><dt>&quot;already sealed&quot;</dt><dd>This prediction is already on Gno.land. Nothing else to do.</dd></dl></li>
       <li><h3>Check the board</h3><p>Reload the <a href="./">seal page</a>. Within a minute your row changes from <b>Not sealed yet</b> to <b>Sealed</b>. On its opening day, open it the same way with the row's <b>Use PowerShell</b> button.</p>
         <dl class="fix"><dt>It still says Not sealed yet after two minutes</dt><dd>Look at PowerShell for an error and use the fixes above. No <b>OK!</b> means nothing was sent.</dd></dl></li>
     </ol>
@@ -174,11 +174,11 @@
     <dl class="defs">
       <dt>"Adena isn't in this browser"</dt><dd>The check above can't find Adena. Make sure it's switched on at <b>chrome://extensions</b> (or <b>brave://extensions</b>), click <b>Details</b>, set <b>Site access</b> to <b>On all sites</b>, then reload this page.</dd>
       <dt>"Adena is locked"</dt><dd>Click the Adena icon, type your password, then try again.</dd>
-      <dt>"Gno.land didn't accept it"</dt><dd>Usually no test coins, or Adena is on the wrong network. Switch Adena to Onyx and get coins from <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>.</dd>
+      <dt>"Gno.land didn't accept it"</dt><dd>Usually no GNOT for the fee, or Adena is on the wrong network. Switch Adena to Gno.land mainnet and add a little GNOT.</dd>
       <dt>"Adena hit an error inside the extension (code 9000)"</dt><dd>The error comes from inside Adena, not from Hindsight. Open <b>chrome://extensions</b> in a new tab, switch Adena off and on, reload this page and try again. If it still fails, use <a href="#powershell">PowerShell</a> instead.</dd>
       <dt>PowerShell says gnokey "is not recognized" or the path isn't found</dt><dd>gnokey isn't where the command looks. Replace the part in double quotes at the start of the command with the full path to your <b>gnokey.exe</b>.</dd>
       <dt>PowerShell says the key "hindsight" isn't found</dt><dd>Do <a href="#powershell">step 2 of the PowerShell section</a> first, or change the last word of the command to your own key's name (<code>gnokey list</code> shows it).</dd>
-      <dt>PowerShell says "insufficient funds"</dt><dd>Your gnokey key has no test coins. Get some at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a> for the address <code>gnokey list</code> shows.</dd>
+      <dt>PowerShell says "insufficient funds"</dt><dd>Your gnokey key has no GNOT. Send a little to the address <code>gnokey list</code> shows.</dd>
     </dl>
   </section>
 </main>
@@ -205,7 +205,7 @@
       </nav>
       <div>
         <h2>About</h2>
-        <p>Built for the Gnome Tavern hackathon on the Gno.land testnet. Not made by or affiliated with Gno.land.</p>
+        <p>Built for the Gnome Tavern hackathon. Live on Gno.land mainnet. Not made by or affiliated with Gno.land.</p>
         <a class="utm" href="https://github.com/Charliewonders/hindsight" target="_blank" rel="noopener">Source code</a>
       </div>
     </div>
