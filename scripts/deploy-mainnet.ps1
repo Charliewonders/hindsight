@@ -3,7 +3,7 @@
 # 3 to 5 GNOT that stays locked while the realm exists. The deposit is capped at 8 GNOT.
 # You type your gnokey password yourself. Nothing is sent anywhere else.
 $ErrorActionPreference = "Stop"
-$gnokey  = "$env:USERPROFILE\tools\bin-mainnet\gnokey.exe"
+$gnokey  = "$env:USERPROFILE\tools\bin-v181\gnokey.exe"
 $keyname = "hindsight"
 $addr    = "g1jzzwch09dsdzrz8yg0scd4hy0r5p27s2nz86ym"
 $pkgpath = "gno.land/r/$addr/hindsight"
